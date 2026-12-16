@@ -75,7 +75,7 @@
 /* Header: TilcAI logo + Powered by Stellar pill beside it (> 115 mm clear space). */
 .header {
   position: absolute;
-  top: 86mm;
+  top: 72mm;
   left: 60mm;
   right: 60mm;
   z-index: 3;
@@ -105,40 +105,35 @@
 .pillDivider { width: 0.6mm; height: 30mm; background: rgba(243, 239, 249, 0.4); }
 .stellar { height: 32mm; width: auto; display: block; }
 
-/* Eye-level QR card (680 × 430 mm at y = 270 mm): clean, bold, no URL string. */
-.card {
+/* Centerpiece: 3D mascots holding the real TilcAI QR frame (686 × 654 mm at y = 855 mm). */
+.mascotShowcase {
   position: absolute;
-  top: 270mm;
-  left: 60mm;
-  width: 680mm;
-  height: 430mm;
+  top: 855mm;
+  left: 57mm;
+  width: 686mm;
+  height: 654.5mm;
   z-index: 3;
-  border-radius: 36mm;
-  display: flex;
-  align-items: center;
-  gap: 32mm;
-  padding: 30mm;
-  background:
-    radial-gradient(120% 130% at 95% 15%, rgba(199, 121, 255, 0.24), transparent 58%),
-    radial-gradient(100% 120% at 10% 90%, rgba(85, 229, 222, 0.18), transparent 55%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05) 48%, rgba(117, 70, 255, 0.22)),
-    rgba(16, 11, 44, 0.72);
-  backdrop-filter: blur(18px) saturate(1.35);
-  border: 0.7mm solid rgba(243, 239, 249, 0.3);
-  box-shadow: inset 0 0.9mm 0 rgba(255, 255, 255, 0.42), inset 0 -0.6mm 0 rgba(117, 70, 255, 0.32), 0 20mm 50mm -18mm rgba(4, 2, 14, 0.82);
 }
-.cardEdge {
+/* Opening inside the black QR board (274..852, 399..960 of 1088×1038, +0.25% bleed behind frame). */
+.qrSlot {
   position: absolute;
-  inset: -0.7mm;
-  border-radius: inherit;
-  padding: 0.7mm;
-  background: linear-gradient(140deg, rgba(255, 255, 255, 0.88), rgba(85, 229, 222, 0.3) 30%, transparent 55%, rgba(199, 121, 255, 0.65));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+  left: 25.0%;
+  top: 38.2%;
+  width: 53.5%;
+  height: 54.4%;
+  border-radius: 22mm;
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
 }
-.qrWrap { position: relative; flex: none; width: 370mm; height: 370mm; border-radius: 30mm; overflow: hidden; box-shadow: 0 18mm 40mm -14mm rgba(9, 6, 24, 0.8); }
+.qrInner {
+  position: relative;
+  width: 344mm;
+  height: 344mm;
+  overflow: hidden;
+  border-radius: 16mm;
+}
 .qr { width: 100%; height: 100%; display: block; }
 .qr rect, .qr g { transform-box: fill-box; transform-origin: center; }
 .scan {
@@ -146,7 +141,7 @@
   left: 4%;
   right: 4%;
   top: 4%;
-  height: 12mm;
+  height: 11mm;
   opacity: 0;
   border-radius: 999px;
   background: linear-gradient(90deg, transparent, rgba(85, 229, 222, 0.85), rgba(199, 121, 255, 0.85), transparent);
@@ -154,44 +149,115 @@
   mix-blend-mode: multiply;
   pointer-events: none;
 }
-.cardCopy { display: flex; flex-direction: column; justify-content: center; gap: 12mm; min-width: 0; }
+.mascotsOverlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 18mm 28mm rgba(4, 2, 16, 0.72));
+}
+
+/* Horizontal glass CTA banner below the mascots (680 × 144 mm at y = 1528 mm). */
+.ctaBar {
+  position: absolute;
+  top: 1528mm;
+  left: 60mm;
+  width: 680mm;
+  height: 148mm;
+  z-index: 3;
+  border-radius: 26mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28mm;
+  padding: 22mm 40mm;
+  background:
+    radial-gradient(120% 130% at 95% 15%, rgba(199, 121, 255, 0.18), transparent 58%),
+    radial-gradient(100% 120% at 8% 85%, rgba(85, 229, 222, 0.16), transparent 55%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04) 50%, rgba(117, 70, 255, 0.18)),
+    rgba(13, 10, 38, 0.82);
+  backdrop-filter: blur(18px) saturate(1.35);
+  border: 0.7mm solid rgba(85, 229, 222, 0.42);
+  box-shadow: inset 0 0.8mm 0 rgba(255, 255, 255, 0.36), inset 0 -0.6mm 0 rgba(117, 70, 255, 0.28), 0 20mm 48mm -18mm rgba(4, 2, 14, 0.85);
+}
+.cardEdge {
+  position: absolute;
+  inset: -0.7mm;
+  border-radius: inherit;
+  padding: 0.7mm;
+  background: linear-gradient(135deg, rgba(85, 229, 222, 0.85), rgba(255, 255, 255, 0.35) 35%, transparent 65%, rgba(199, 121, 255, 0.75));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.ctaAccent {
+  flex: none;
+  width: 4.5mm;
+  height: 98mm;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #55e5de, #24d2d9);
+  box-shadow: 0 0 18mm rgba(85, 229, 222, 0.6);
+}
 .scanTitle {
   margin: 0;
+  flex: none;
+  display: flex;
+  flex-direction: column;
   font-family: var(--font-anton), Impact, sans-serif;
   font-weight: 400;
-  font-size: 74mm;
-  line-height: 0.94;
+  font-size: 52mm;
+  line-height: 0.93;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   color: #ffffff;
   text-shadow: 0 3mm 10mm rgba(9, 6, 24, 0.55);
 }
+.scanTitleAccent {
+  color: #55e5de;
+}
+.ctaDivider {
+  flex: none;
+  width: 0.6mm;
+  height: 92mm;
+  background: rgba(243, 239, 249, 0.24);
+}
+.ctaRight {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8mm;
+  max-width: 280mm;
+  min-width: 0;
+}
 .scanBody {
   margin: 0;
-  font-size: 25mm;
+  font-size: 26mm;
   font-weight: 600;
-  line-height: 1.22;
+  line-height: 1.16;
   color: #ffffff;
   text-shadow: 0 2mm 8mm rgba(9, 6, 24, 0.6);
 }
-.chevrons { display: flex; gap: 4mm; font-family: var(--font-jetbrains), monospace; font-size: 38mm; font-weight: 600; line-height: 0.9; color: #55e5de; }
+.chevrons { display: flex; gap: 5mm; font-family: var(--font-jetbrains), monospace; font-size: 32mm; font-weight: 700; line-height: 0.9; color: #55e5de; }
 
-/* Monumental hero typography — strictly in front of 3D elements (y = 895..1470 mm). */
+/* Monumental hero typography — strictly in front of 3D elements (y = 210..692 mm). */
 .hero {
   position: absolute;
-  top: 895mm;
+  top: 210mm;
   left: 60mm;
   right: 60mm;
   z-index: 3;
   display: flex;
   flex-direction: column;
-  gap: 24mm;
+  gap: 18mm;
 }
 .headline {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 4mm;
+  gap: 7mm;
   font-family: var(--font-anton), Impact, sans-serif;
   font-weight: 400;
   text-transform: uppercase;
@@ -199,8 +265,8 @@
 }
 .headlineLine {
   display: block;
-  font-size: 148mm;
-  line-height: 1;
+  font-size: 144mm;
+  line-height: 0.98;
   color: #ffffff;
   text-shadow: 0 6mm 18mm rgba(6, 4, 18, 0.85);
 }
@@ -209,7 +275,7 @@
 }
 .subheadline {
   margin: 0;
-  font-size: 36mm;
+  font-size: 34mm;
   font-weight: 700;
   line-height: 1.18;
   letter-spacing: -0.01em;
@@ -220,7 +286,7 @@
 /* Bottom brand signature above the 150 mm roller cassette bleed zone. */
 .footer {
   position: absolute;
-  top: 1735mm;
+  top: 1732mm;
   left: 60mm;
   right: 60mm;
   z-index: 3;
@@ -232,17 +298,17 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 78mm;
+  height: 74mm;
   padding: 0 28mm;
   border-radius: 999px;
   font-family: var(--font-jakarta), sans-serif;
-  font-size: 36mm;
+  font-size: 34mm;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: #ffffff;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 60%), rgba(12, 8, 32, 0.78);
-  border: 0.7mm solid rgba(243, 239, 249, 0.3);
-  box-shadow: inset 0 0.8mm 0 rgba(255, 255, 255, 0.35), 0 16mm 40mm -16mm rgba(0, 0, 0, 0.85);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 60%), rgba(12, 8, 32, 0.82);
+  border: 0.8mm solid rgba(85, 229, 222, 0.45);
+  box-shadow: inset 0 0.8mm 0 rgba(255, 255, 255, 0.35), 0 0 28mm rgba(85, 229, 222, 0.22), 0 16mm 40mm -16mm rgba(0, 0, 0, 0.85);
 }
 
 /* ── Print / PDF: one 800 × 2000 mm page, poster at 1:1 ────────────────── */

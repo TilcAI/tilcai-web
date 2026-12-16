@@ -12,13 +12,13 @@ Toda la tipografía y marcas se renderizan en la capa frontal del DOM (`z-index:
 
 | Zona vertical (desde arriba) | Altura física desde el suelo | Contenido |
 | ---------------------------- | ---------------------------- | --------- |
-| `0 – 250 mm`                 | `1,75 – 2,00 m`              | Firma horizontal blanca original (`public/brand/tilcai-logo-white.png`, `295 mm` de ancho) junto a la píldora glassmorphism **Powered by Stellar** (`public/roller/stellar-logo-white.svg`), sobre campo `#090618` limpio y con más de `115 mm` de área libre entre ambas marcas. |
-| `270 – 700 mm`               | `1,30 – 1,73 m` (altura de ojos y cámara) | Tarjeta acrílica tipo Fluent Design (`680 × 430 mm`) con QR estilizado de `370 × 370 mm` (sin URL de rastreo escrita) y llamado a la acción de gran tamaño (`PRUEBA TILCAI` + `Escanea y conecta tu agente`). |
-| `720 – 885 mm`               | `1,11 – 1,28 m`              | **Franja 3D de transición A:** toroide, cubo redondeado y esfera de cristal refractivo (`MeshPhysicalMaterial` con `transmission`, `ior: 1.52`, `dispersion` e `iridescence`) que curvan y dispersan las cintas luminosas traseras sin pisar ningún texto. |
-| `895 – 1480 mm`              | `0,52 – 1,10 m`              | **Titular monumental frontal:** `TU AGENTE / OPERA. / TÚ DECIDES.` (`148 mm` en `Anton`) y subtítulo directo `Comercio con control humano.` (`36 mm`), sobre fondo noche limpio de máximo contraste. |
-| `1500 – 1700 mm`             | `0,30 – 0,50 m`              | **Franja 3D de transición B:** cubo biselado, prisma óptico triangular e icosaedro transparentes con órbita punteada refractando la banda cromática inferior. |
-| `1735 – 1815 mm`             | `0,18 – 0,26 m`              | Cápsula frontal `tilcai.com` (`36 mm`) sobre la base de partículas vóxel 3D. |
-| `1850 – 2000 mm`             | `0,00 – 0,15 m` (reserva de casete) | Fondo y partículas sin texto ni marcas críticas, para absorber el enrollado y la pinza inferior del mecanismo del roll-up. |
+| `0 – 210 mm`                 | `1,79 – 2,00 m`              | Firma horizontal blanca original (`public/brand/tilcai-logo-white.png`, `295 mm` de ancho) junto a la píldora glassmorphism **Powered by Stellar** (`public/roller/stellar-logo-white.svg`), sobre campo `#090618` limpio y con más de `115 mm` de área libre entre ambas marcas. |
+| `210 – 692 mm`               | `1,31 – 1,79 m` (altura de ojos y lectura a distancia) | **Titular monumental frontal:** `TU AGENTE / OPERA. / TÚ DECIDES.` (`YOUR AGENT / TRANSACTS. / YOU DECIDE.` en `/en/roller`, `144 mm` en `Anton`) y subtítulo directo (`34 mm`), sobre fondo noche limpio de máximo contraste. |
+| `745 – 855 mm`               | `1,14 – 1,25 m`              | **Franja 3D de transición A:** toroide, cubo redondeado y esfera de cristal refractivo (`MeshPhysicalMaterial` con `transmission`, `ior: 1.52`, `dispersion` e `iridescence`) que curvan y dispersan las cintas luminosas traseras entre el titular y la escena de mascotas. |
+| `855 – 1509 mm`              | `0,49 – 1,15 m`              | **Escena de mascotas con QR real de TilcAI:** ilustración 3D (`public/roller/mascots-qr-frame.png`) superpuesta con patitas y personaje naranja sobre el QR real estilizado (`344 × 344 mm`, sin URL de rastreo escrita). |
+| `1528 – 1676 mm`             | `0,32 – 0,47 m`              | **Barra glassmorphism CTA:** acento vertical cian, título bicolor (`PRUEBA TILCAI` / `TRY TILCAI`) y llamado `Escanea y conecta tu agente` / `Scan to connect your agent` con indicadores `<<<`. |
+| `1695 – 1825 mm`             | `0,17 – 0,30 m`              | **Franja 3D inferior y firma:** dos cubos biselados refractivos flanqueando la cápsula frontal `tilcai.com` (`34 mm`, `y = 1732 mm`) sobre las cintas cromáticas inferiores. |
+| `1850 – 2000 mm`             | `0,00 – 0,15 m` (reserva de casete) | Partículas vóxel 3D y fondo sin texto ni marcas críticas, para absorber el enrollado y la pinza inferior del mecanismo del roll-up. |
 
 ## 2. Exportación a PDF (80 × 200 cm, escala 1:1)
 

@@ -138,11 +138,11 @@ export class GlassScene {
     g.scale(ppm, ppm);
     const { w, h } = POSTER_MM;
 
-    // Deep night base: calm and dark behind the header (0–250 mm) and main headline (900–1460 mm)
+    // Deep night base: calm and dark behind the header (0–210 mm) and main headline (222–715 mm)
     // so text contrast stays ultra-high from a distance.
     const base = g.createLinearGradient(0, 0, 0, h);
     base.addColorStop(0, "#07051A");
-    base.addColorStop(0.45, PALETTE.night);
+    base.addColorStop(0.42, PALETTE.night);
     base.addColorStop(0.75, "#08051B");
     base.addColorStop(1, "#0F0A3A");
     g.fillStyle = base;
@@ -158,15 +158,18 @@ export class GlassScene {
       g.fillRect(0, 0, w, h);
     };
 
-    // Ambient pools concentrated in the QR card zone and the two 3D glass inter-component bands.
-    glow(670, 440, 340, PALETTE.violet, 0.5);
-    glow(130, 580, 280, PALETTE.cyan, 0.22);
-    // Band A (between QR card and headline: y ≈ 730–890 mm)
-    glow(210, 800, 260, PALETTE.cyan, 0.42);
-    glow(610, 790, 290, PALETTE.violet, 0.52);
-    // Band B (between headline and bottom domain: y ≈ 1500–1760 mm)
-    glow(200, 1600, 320, PALETTE.violet, 0.5);
-    glow(610, 1590, 300, PALETTE.cyan, 0.36);
+    // Soft framing behind the upper headline, bright pools in Band A, mascot showcase, and lower ribbon.
+    glow(670, 410, 310, PALETTE.violet, 0.25);
+    glow(130, 580, 240, PALETTE.cyan, 0.13);
+    // Band A (between headline and mascot showcase: y ≈ 745–860 mm)
+    glow(200, 814, 250, PALETTE.cyan, 0.42);
+    glow(610, 808, 280, PALETTE.violet, 0.5);
+    // Mascot + QR centerpiece aura (y ≈ 880–1490 mm)
+    glow(220, 1190, 320, PALETTE.violet, 0.42);
+    glow(590, 1140, 310, PALETTE.cyan, 0.28);
+    // Band B & bottom tilcai.com zone (y ≈ 1685–1840 mm)
+    glow(170, 1765, 290, PALETTE.violet, 0.46);
+    glow(630, 1765, 280, PALETTE.cyan, 0.34);
     glow(400, 1980, 560, PALETTE.electric, 0.5);
 
     // Crisp luminous ribbons & concentric signal arcs in Band A and Band B so the transparent
@@ -194,10 +197,10 @@ export class GlassScene {
       }
       g.restore();
     };
-    drawRibbonBand(805, -0.14);
-    drawRibbonBand(1595, 0.13);
+    drawRibbonBand(816, -0.14);
+    drawRibbonBand(1762, 0.05);
 
-    // Subtle geometric grid & orbital rings in the two glass bands.
+    // Subtle geometric grid & orbital rings framing the mascots and Band B.
     g.strokeStyle = "rgba(243,239,249,0.05)";
     g.lineWidth = 0.4;
     for (let x = 80; x < w; x += 80) {
@@ -215,13 +218,13 @@ export class GlassScene {
 
     g.setLineDash([4, 7]);
     g.lineWidth = 1.2;
-    g.strokeStyle = "rgba(85,229,222,0.45)";
+    g.strokeStyle = "rgba(85,229,222,0.4)";
     g.beginPath();
-    g.ellipse(400, 490, 385, 245, -0.1, 0, Math.PI * 2);
+    g.ellipse(400, 1200, 388, 300, -0.05, 0, Math.PI * 2);
     g.stroke();
-    g.strokeStyle = "rgba(199,121,255,0.42)";
+    g.strokeStyle = "rgba(199,121,255,0.35)";
     g.beginPath();
-    g.ellipse(400, 1595, 340, 145, 0.08, 0, Math.PI * 2);
+    g.ellipse(400, 1762, 340, 105, 0.04, 0, Math.PI * 2);
     g.stroke();
     g.setLineDash([]);
 
@@ -267,45 +270,25 @@ export class GlassScene {
   }
 
   private buildGlass() {
-    // ── Transition Band A (y ≈ 760–840 mm): between the QR card and the main headline ──
-    this.addBody(new THREE.TorusGeometry(0.92, 0.24, 48, 140), this.glass({ thickness: 0.9 }), 185, 800, 1.0, [0.95, 0.32, 0.45], [0.04, 0.09, 0.05], 0.4);
-    this.addBody(new RoundedBoxGeometry(1.55, 1.55, 1.55, 8, 0.24), this.glass(), 615, 795, 1.1, [0.55, 0.62, 0.18], [0.05, 0.08, 0.02], 1.2);
-    this.addBody(new THREE.SphereGeometry(0.36, 64, 32), this.glass({ thickness: 0.9, attenuationColor: new THREE.Color("#C8F5F2") }), 410, 775, 1.6, [0, 0, 0], [0, 0.2, 0], 5.2);
+    // ── Transition Band A (y ≈ 760–855 mm): between the main headline and the mascots ──
+    this.addBody(new THREE.TorusGeometry(0.92, 0.24, 48, 140), this.glass({ thickness: 0.9 }), 156, 812, 1.0, [0.95, 0.32, 0.45], [0.04, 0.09, 0.05], 0.4, 0.84);
+    this.addBody(new RoundedBoxGeometry(1.55, 1.55, 1.55, 8, 0.24), this.glass(), 650, 810, 1.1, [0.55, 0.62, 0.18], [0.05, 0.08, 0.02], 1.2, 0.8);
+    this.addBody(new THREE.SphereGeometry(0.36, 64, 32), this.glass({ thickness: 0.9, attenuationColor: new THREE.Color("#C8F5F2") }), 408, 788, 1.6, [0, 0, 0], [0, 0.2, 0], 5.2, 0.92);
 
-    // ── Transition Band B (y ≈ 1545–1650 mm): between the headline and bottom tilcai.com ──
-    this.addBody(new RoundedBoxGeometry(1.9, 1.9, 1.9, 8, 0.26), this.glass({ attenuationColor: new THREE.Color("#C8F5F2") }), 195, 1590, 1.0, [-0.42, 0.34, -0.52], [-0.04, 0.06, 0.03], 1.9);
-
-    const tri = new THREE.Shape();
-    const r = 0.64;
-    for (let i = 0; i < 3; i++) {
-      const a = (i * Math.PI * 2) / 3 - Math.PI / 2;
-      if (i === 0) tri.moveTo(Math.cos(a) * r, Math.sin(a) * r);
-      else tri.lineTo(Math.cos(a) * r, Math.sin(a) * r);
-    }
-    tri.closePath();
-    const prism = new THREE.ExtrudeGeometry(tri, {
-      depth: 1.85,
-      bevelEnabled: true,
-      bevelSegments: 8,
-      steps: 1,
-      bevelSize: 0.13,
-      bevelThickness: 0.13,
-      curveSegments: 12,
-    });
-    prism.center();
-    this.addBody(prism, this.glass({ dispersion: 11, thickness: 1.5, attenuationColor: new THREE.Color("#E5D4FF") }), 610, 1585, 1.3, [0.42, 0.38, -0.68], [0.03, 0.1, 0.02], 4.4);
-    this.addBody(new THREE.IcosahedronGeometry(0.5, 0), this.glass({ dispersion: 10, attenuationColor: new THREE.Color("#CFFAF6") }), 415, 1625, 1.8, [0.4, 0.8, 0.1], [0.12, 0.08, 0.05], 2.5);
+    // ── Bottom Band B (y ≈ 1762 mm): flanking the tilcai.com pill below the CTA banner ──
+    this.addBody(new RoundedBoxGeometry(1.9, 1.9, 1.9, 8, 0.26), this.glass({ attenuationColor: new THREE.Color("#C8F5F2") }), 136, 1762, 1.0, [-0.58, 0.36, -0.32], [-0.04, 0.06, 0.03], 1.9, 0.62);
+    this.addBody(new RoundedBoxGeometry(1.42, 1.42, 1.42, 8, 0.22), this.glass({ dispersion: 11, thickness: 1.5, attenuationColor: new THREE.Color("#E5D4FF") }), 664, 1762, 1.2, [0.48, 0.72, -0.35], [0.03, 0.1, 0.02], 4.4, 0.86);
   }
 
   // ── Particles ──────────────────────────────────────────────────────────────────────────
 
-  /** Clean 3D pixel dissolve at the base of the roller. */
+  /** Clean 3D pixel dissolve at the base of the roller (below tilcai.com). */
   private buildPixels() {
     const rand = rng(42);
     const cell = 18;
-    for (let y = 1740; y < POSTER_MM.h + cell; y += cell)
+    for (let y = 1820; y < POSTER_MM.h + cell; y += cell)
       for (let x = cell / 2; x < POSTER_MM.w; x += cell) {
-        const p = smooth(1780, 1985, y) * 0.92;
+        const p = smooth(1835, 1985, y) * 0.92;
         if (rand() > p) continue;
         this.pixelData.push({ x, y, z: -0.6 + rand() * 0.5, s: 0.55 + rand() * 0.45, phase: rand() * Math.PI * 2 });
       }
@@ -355,8 +338,8 @@ export class GlassScene {
   /** Dashed orbits placed strictly in the two inter-component glass bands. */
   private buildOrbits() {
     const specs = [
-      { mmX: 400, mmY: 800, z: 0.3, rx: 3.1, ry: 0.95, tilt: [1.18, 0.12, -0.18] as const, color: PALETTE.cyan, dots: 3, speed: 1 },
-      { mmX: 400, mmY: 1595, z: 0.25, rx: 3.0, ry: 1.05, tilt: [1.08, -0.16, 0.2] as const, color: PALETTE.lilac, dots: 2, speed: -0.75 },
+      { mmX: 400, mmY: 814, z: 0.3, rx: 3.1, ry: 0.85, tilt: [1.18, 0.12, -0.18] as const, color: PALETTE.cyan, dots: 3, speed: 1 },
+      { mmX: 400, mmY: 1762, z: 0.25, rx: 3.0, ry: 0.72, tilt: [1.12, -0.12, 0.16] as const, color: PALETTE.lilac, dots: 2, speed: -0.75 },
     ];
     for (const spec of specs) {
       const group = new THREE.Group();

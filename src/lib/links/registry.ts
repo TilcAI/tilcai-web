@@ -41,7 +41,7 @@ export const TRACKED_LINKS: readonly TrackedLink[] = [
     campaign: "roller_glass_2026",
     source: "roller_80x200",
     medium: "print",
-    description: "Roller 80 × 200 cm, edición 01: glassmorphism 3D, QR superior y pastilla Powered by Stellar.",
+    description: "Roller 80 × 200 cm, edición 01: glassmorphism 3D, titular superior, mascotas sosteniendo el QR inferior, barra CTA y pastilla Powered by Stellar.",
     liveFrom: "2026-12-15",
   },
 ];

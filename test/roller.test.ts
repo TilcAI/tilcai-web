@@ -26,6 +26,7 @@ test("all brand and partner assets required by the roller exist", () => {
     "public/brand/tilcai-mark-white.png",
     "public/roller/stellar-logo-white.svg",
     "public/roller/stellar-logo-black.svg",
+    "public/roller/mascots-qr-frame.png",
   ]) {
     assert.ok(existsSync(new URL(rel, root)), `${rel} exists`);
   }

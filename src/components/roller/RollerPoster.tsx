@@ -137,14 +137,15 @@ export function RollerPoster({
     const modules = q("[data-qr-modules] rect");
     const tl = createTimeline({ defaults: { ease: "outExpo" } });
     tl.add(q("[data-anim=head]"), { opacity: [0, 1], translateY: ["-12mm", "0mm"], duration: 1100, delay: stagger(100) })
-      .add(q("[data-anim=card]"), { opacity: [0, 1], scale: [0.95, 1], duration: 1200 }, "-=850")
+      .add(q("[data-anim=hero]"), { opacity: [0, 1], translateY: ["14mm", "0mm"], duration: 1100, delay: stagger(110) }, "-=850")
+      .add(q("[data-anim=mascot]"), { opacity: [0, 1], scale: [0.95, 1], translateY: ["12mm", "0mm"], duration: 1200 }, "-=750")
       .add(modules, { opacity: [0, 1], scale: [0.2, 1], duration: 650, delay: stagger(3, { from: "center" }) }, "-=950")
       .add(q("[data-qr-eye]"), { opacity: [0, 1], duration: 550, delay: stagger(110) }, "-=850")
-      .add(q("[data-anim=copy]"), { opacity: [0, 1], translateX: ["10mm", "0mm"], duration: 950, delay: stagger(110) }, "-=750")
-      .add(q("[data-anim=hero]"), { opacity: [0, 1], translateY: ["14mm", "0mm"], duration: 1100, delay: stagger(110) }, "-=700")
+      .add(q("[data-anim=card]"), { opacity: [0, 1], translateY: ["10mm", "0mm"], duration: 1000 }, "-=750")
+      .add(q("[data-anim=copy]"), { opacity: [0, 1], translateX: ["8mm", "0mm"], duration: 850, delay: stagger(90) }, "-=750")
       .add(q("[data-anim=foot]"), { opacity: [0, 1], translateY: ["10mm", "0mm"], duration: 950 }, "-=650");
     const loops = [
-      animate(q("[data-anim=scan]"), { translateY: ["0mm", "340mm"], opacity: [{ to: 1, duration: 300 }, { to: 1, duration: 1800 }, { to: 0, duration: 300 }], duration: 2400, loop: true, loopDelay: 900, ease: "inOutSine" }),
+      animate(q("[data-anim=scan]"), { translateY: ["0mm", "316mm"], opacity: [{ to: 1, duration: 300 }, { to: 1, duration: 1800 }, { to: 0, duration: 300 }], duration: 2400, loop: true, loopDelay: 900, ease: "inOutSine" }),
       animate(q("[data-anim=chevron]"), { opacity: [0.2, 1, 0.2], translateX: ["4mm", "-4mm"], duration: 1400, delay: stagger(160, { reversed: true }), loop: true, ease: "inOutSine" }),
       animate(q("[data-anim=shine]"), { translateX: ["-120%", "320%"], duration: 2600, loop: true, loopDelay: 2200, ease: "inOutQuad" }),
     ];
@@ -238,31 +239,7 @@ export function RollerPoster({
               </div>
             </header>
 
-            {/* Eye-level QR card (no written QR URL, large distance-readable callout). */}
-            <section data-anim="card" className={styles.card}>
-              <span className={styles.cardEdge} aria-hidden />
-              <div className={styles.qrWrap}>
-                <StyledQr payload={qrPayload} className={styles.qr} title="TilcAI QR" />
-                <span data-anim="scan" className={styles.scan} aria-hidden />
-              </div>
-              <div className={styles.cardCopy}>
-                <h2 data-anim="copy" className={styles.scanTitle}>
-                  {copy.scanTitle}
-                </h2>
-                <p data-anim="copy" className={styles.scanBody}>
-                  {copy.scanBody}
-                </p>
-                <div data-anim="copy" className={styles.chevrons} aria-hidden>
-                  {[0, 1, 2].map((i) => (
-                    <span key={i} data-anim="chevron">
-                      ‹
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            {/* Monumental headline: always in front of the 3D scene for maximum distance legibility. */}
+            {/* Monumental headline: upper eye-level zone, strictly in front of 3D elements. */}
             <section className={styles.hero}>
               <h1 className={styles.headline}>
                 {copy.headline.map((line, idx) => (
@@ -278,6 +255,44 @@ export function RollerPoster({
               <p data-anim="hero" className={styles.subheadline}>
                 {copy.subheadline}
               </p>
+            </section>
+
+            {/* Center mascot showcase holding the real scannable TilcAI QR code. */}
+            <section data-anim="mascot" className={styles.mascotShowcase}>
+              <div className={styles.qrSlot}>
+                <div className={styles.qrInner}>
+                  <StyledQr payload={qrPayload} className={styles.qr} title="TilcAI QR" />
+                  <span data-anim="scan" className={styles.scan} aria-hidden />
+                </div>
+              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/roller/mascots-qr-frame.png" alt="" className={styles.mascotsOverlay} />
+            </section>
+
+            {/* Horizontal Fluent-glass CTA banner directly below the mascots & QR. */}
+            <section data-anim="card" className={styles.ctaBar}>
+              <span className={styles.cardEdge} aria-hidden />
+              <span data-anim="copy" className={styles.ctaAccent} aria-hidden />
+              <h2 data-anim="copy" className={styles.scanTitle}>
+                {copy.scanTitle.split(" ").map((word, idx, arr) => (
+                  <span key={word} className={idx === arr.length - 1 ? styles.scanTitleAccent : undefined}>
+                    {word}
+                  </span>
+                ))}
+              </h2>
+              <span className={styles.ctaDivider} aria-hidden />
+              <div className={styles.ctaRight}>
+                <p data-anim="copy" className={styles.scanBody}>
+                  {copy.scanBody}
+                </p>
+                <div data-anim="copy" className={styles.chevrons} aria-hidden>
+                  {[0, 1, 2].map((i) => (
+                    <span key={i} data-anim="chevron">
+                      ‹
+                    </span>
+                  ))}
+                </div>
+              </div>
             </section>
 
             <footer className={styles.footer}>
