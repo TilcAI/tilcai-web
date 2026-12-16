@@ -4,7 +4,6 @@ import { animate, createTimeline, stagger } from "animejs";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { GlassScene, POSTER_MM } from "./GlassScene";
 import styles from "./Roller.module.css";
-import { StyledQr } from "./StyledQr";
 
 export interface RollerCopy {
   headline: string[];
@@ -134,13 +133,10 @@ export function RollerPoster({
     if (printMode || !ready || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const root = posterRef.current!;
     const q = (sel: string) => Array.from(root.querySelectorAll<HTMLElement | SVGElement>(sel));
-    const modules = q("[data-qr-modules] rect");
     const tl = createTimeline({ defaults: { ease: "outExpo" } });
     tl.add(q("[data-anim=head]"), { opacity: [0, 1], translateY: ["-12mm", "0mm"], duration: 1100, delay: stagger(100) })
       .add(q("[data-anim=hero]"), { opacity: [0, 1], translateY: ["14mm", "0mm"], duration: 1100, delay: stagger(110) }, "-=850")
       .add(q("[data-anim=mascot]"), { opacity: [0, 1], scale: [0.95, 1], translateY: ["12mm", "0mm"], duration: 1200 }, "-=750")
-      .add(modules, { opacity: [0, 1], scale: [0.2, 1], duration: 650, delay: stagger(3, { from: "center" }) }, "-=950")
-      .add(q("[data-qr-eye]"), { opacity: [0, 1], duration: 550, delay: stagger(110) }, "-=850")
       .add(q("[data-anim=card]"), { opacity: [0, 1], translateY: ["10mm", "0mm"], duration: 1000 }, "-=750")
       .add(q("[data-anim=copy]"), { opacity: [0, 1], translateX: ["8mm", "0mm"], duration: 850, delay: stagger(90) }, "-=750")
       .add(q("[data-anim=foot]"), { opacity: [0, 1], translateY: ["10mm", "0mm"], duration: 950 }, "-=650");
@@ -257,16 +253,13 @@ export function RollerPoster({
               </p>
             </section>
 
-            {/* Center mascot showcase holding the real scannable TilcAI QR code. */}
+            {/* Center mascot showcase using the supplied artwork with the linked TilcAI QR code. */}
             <section data-anim="mascot" className={styles.mascotShowcase}>
-              <div className={styles.qrSlot}>
-                <div className={styles.qrInner}>
-                  <StyledQr payload={qrPayload} className={styles.qr} title="TilcAI QR" />
-                  <span data-anim="scan" className={styles.scan} aria-hidden />
-                </div>
-              </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/roller/mascots-qr-frame.png" alt="" className={styles.mascotsOverlay} />
+              <img src="/roller/mascots-qr.png" alt={`TilcAI QR (${qrPayload})`} className={styles.mascotsOverlay} />
+              <div className={styles.scanOverlay} aria-hidden>
+                <span data-anim="scan" className={styles.scan} />
+              </div>
             </section>
 
             {/* Horizontal Fluent-glass CTA banner directly below the mascots & QR. */}

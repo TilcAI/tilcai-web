@@ -3520,3 +3520,25 @@ Verificado: compilación, 11 pruebas y revisión móvil/escritorio. Notion pendi
 Confirmé en la rama `feat/roller-mascots` todos los cambios acumulados (la nueva página `/links` en `src/app/[lang]/links/` con metadatos y sitemap, el enlace rastreado `https://tilcai.com/r/rl01-q` en minúsculas apuntando a `/links`, los activos `public/roller/qr-rl01.{png,svg}`, documentación, pruebas y este historial) mediante el commit `feat(links): add /links hub and lowercase rl01 QR redirect` (sin `push`).
 
 Antes de confirmar detecté que el QR v4 en minúsculas (`33 × 33`) fallaba en `jsQR` al superponerse con la mascota naranja, así que ajusté `.qrInner` en `src/components/roller/Roller.module.css` a `318 × 318 mm` (con margen derecho/inferior de `10 mm`), actualicé `docs/roller-80x200.md` y regeneré `roller/tilcai-roller-80x200cm.pdf` (`10.16 MB`, `800 × 2000 mm`). Verificado tras la última edición: `jsQR` y `ZXing` decodifican el render del roller como `https://tilcai.com/r/rl01-q`, `npx tsc --noEmit` pasa sin errores y `test/links.test.ts` + `test/roller.test.ts` pasan (`11/11`). La sincronización con Notion sigue pendiente porque no hay MCP de Notion disponible en esta sesión.
+
+## 2026-12-16T18:55:58Z · JHAMILCALI · Antigravity (Gemini 4 Hydrogen)
+
+- **Sesión:** c07f8b4b-3ff4-4ecc-aa2e-9da21ca75a1f
+- **Rama:** feat/roller-mascots
+- **Repositorios:** tilcai-web
+
+### Prompt
+
+> para el baner remplaza la imagen de la mascota con esta imagen la cual ya tiene el qr ya linkeado a la url que redireciona
+>
+> [adjunto: ilustración PNG transparente 1122 × 1402 de las tres mascotas sosteniendo el QR estilizado de TilcAI enlazado a https://tilcai.com/r/rl01-q]
+
+### Salida
+
+Reemplacé la escena compuesta del QR por la imagen suministrada (que ya integra el QR enlazado a `https://tilcai.com/r/rl01-q`) manteniendo el diseño y las animaciones del roller en `/en/roller`, `/es/roller` y `/roller`:
+
+- **Activo ([mascots-qr.png](file:///C:/proyectos%202026/tilcAI/tilcai-web/public/roller/mascots-qr.png)):** copié sin recomprimir la imagen suministrada (`1122 × 1402`, fondo transparente) a `public/roller/mascots-qr.png` y retiré el archivo anterior `public/roller/mascots-qr-frame.png`.
+- **Componente y maquetación ([RollerPoster.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/components/roller/RollerPoster.tsx), [Roller.module.css](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/components/roller/Roller.module.css)):** eliminé el `<StyledQr />` incrustado y su animación por módulos para renderizar directamente `/roller/mascots-qr.png` (`710 × 887.2 mm` en `top: 780 mm`, alineado visualmente entre `855` y `1508 mm`), conservando la franja animada de escáner `.scanOverlay` en pantalla sobre la zona del QR (oculta al exportar a PDF/impresión).
+- **PDF, pruebas y documentación:** regeneré [tilcai-roller-80x200cm.pdf](file:///C:/proyectos%202026/tilcAI/tilcai-web/roller/tilcai-roller-80x200cm.pdf) (`10.26 MB`, `800 × 2000 mm`) y actualicé [roller.test.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/test/roller.test.ts) y [roller-80x200.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/roller-80x200.md). La sincronización con Notion sigue pendiente porque no hay MCP de Notion disponible en esta sesión.
+
+**Verificación (tras la última edición):** `ZXing` decodificó el recorte del render final como `https://tilcai.com/r/rl01-q` (`jsQR` devolvió `null` sobre la imagen suministrada/render por las esquinas cubiertas por la mascota naranja); inspección visual en Chrome de `/en/roller`, `/es/roller` (`?print=1`) y modo pantalla interactivo (`data-ready="1"`, `0` errores); `npx tsc --noEmit` sin errores y `test/links.test.ts` + `test/roller.test.ts` pasaron (`11/11`). Sin commit ni push.
