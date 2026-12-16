@@ -12,13 +12,13 @@ export const ROLLER_COPY: Record<Locale, RollerCopy> = {
     scanBody: "Escanea y conecta tu agente",
     poweredBy: "Powered by",
     toolbar: {
-      size: "ROLLER · 80 CM × 200 CM (1:1)",
+      size: "ROLLER · 100 CM × 200 CM (1:1)",
       pause: "Pausar animación",
       play: "Reanudar animación",
       quality: "Resolución PDF",
-      export: "Exportar PDF (80 × 200 cm)",
+      export: "Exportar PDF (100 × 200 cm)",
       exporting: "Renderizando 3D…",
-      hint: "En el diálogo de impresión elige «Guardar como PDF», tamaño 800 × 2000 mm, sin márgenes y gráficos de fondo activados.",
+      hint: "En el diálogo de impresión elige «Guardar como PDF», tamaño 1000 × 2000 mm, sin márgenes y gráficos de fondo activados.",
     },
   },
   en: {
@@ -28,13 +28,13 @@ export const ROLLER_COPY: Record<Locale, RollerCopy> = {
     scanBody: "Scan to connect your agent",
     poweredBy: "Powered by",
     toolbar: {
-      size: "ROLLER · 80 CM × 200 CM (1:1)",
+      size: "ROLLER · 100 CM × 200 CM (1:1)",
       pause: "Pause motion",
       play: "Resume motion",
       quality: "PDF resolution",
-      export: "Export PDF (80 × 200 cm)",
+      export: "Export PDF (100 × 200 cm)",
       exporting: "Rendering 3D…",
-      hint: "In the print dialog choose “Save as PDF”, page size 800 × 2000 mm, margins None, and Background graphics enabled.",
+      hint: "In the print dialog choose “Save as PDF”, page size 1000 × 2000 mm, margins None, and Background graphics enabled.",
     },
   },
 };

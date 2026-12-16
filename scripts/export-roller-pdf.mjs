@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Exports the 80 × 200 cm roller (`/es/roller?print=1&ppm=4`) to a vector+3D PDF at 1:1 scale
- * (800 × 2000 mm = 31.4961 × 78.7402 in) using Google Chrome via the DevTools Protocol.
+ * Exports the 100 × 200 cm roller (`/es/roller?print=1&ppm=4`) to a vector+3D PDF at 1:1 scale
+ * (1000 × 2000 mm = 39.3701 × 78.7402 in) using Google Chrome via the DevTools Protocol.
  *
  * Usage:
  *   pnpm roller:pdf
- *   pnpm roller:pdf --url=http://localhost:3000/en/roller --ppm=5 --out=roller/tilcai-roller-en-80x200cm.pdf
+ *   pnpm roller:pdf --url=http://localhost:3000/en/roller --ppm=5 --out=roller/tilcai-roller-en-100x200cm.pdf
  */
 import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -19,7 +19,7 @@ const args = Object.fromEntries(
   }),
 );
 
-const outFile = resolve(args.out || "roller/tilcai-roller-80x200cm.pdf");
+const outFile = resolve(args.out || "roller/tilcai-roller-100x200cm.pdf");
 const ppm = Number(args.ppm || 4);
 const lang = args.lang === "en" ? "en" : "es";
 const chromeBin = process.env.CHROME_BIN || "google-chrome";
@@ -176,7 +176,7 @@ try {
       landscape: false,
       printBackground: true,
       preferCSSPageSize: true,
-      paperWidth: 800 / 25.4,
+      paperWidth: 1000 / 25.4,
       paperHeight: 2000 / 25.4,
       marginTop: 0,
       marginBottom: 0,
@@ -188,7 +188,7 @@ try {
     mkdirSync(dirname(outFile), { recursive: true });
     const bytes = Buffer.from(pdf.data, "base64");
     writeFileSync(outFile, bytes);
-    console.log(`[roller:pdf] Saved ${outFile} (${(bytes.byteLength / (1024 * 1024)).toFixed(2)} MB, 800 × 2000 mm)`);
+    console.log(`[roller:pdf] Saved ${outFile} (${(bytes.byteLength / (1024 * 1024)).toFixed(2)} MB, 1000 × 2000 mm)`);
     cdp.close();
   } finally {
     chrome.kill("SIGTERM");

@@ -43,7 +43,7 @@ export function RollerPoster({
   const [ppm, setPpm] = useState(initialPpm);
   const [ready, setReady] = useState(false);
 
-  // Fit the 80 × 200 cm poster in the window (the poster itself is laid out in real millimetres).
+  // Fit the 100 × 200 cm poster in the window (the poster itself is laid out in real millimetres).
   useEffect(() => {
     if (printMode) return;
     const fit = () => {

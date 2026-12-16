@@ -3542,3 +3542,24 @@ Reemplacé la escena compuesta del QR por la imagen suministrada (que ya integra
 - **PDF, pruebas y documentación:** regeneré [tilcai-roller-80x200cm.pdf](file:///C:/proyectos%202026/tilcAI/tilcai-web/roller/tilcai-roller-80x200cm.pdf) (`10.26 MB`, `800 × 2000 mm`) y actualicé [roller.test.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/test/roller.test.ts) y [roller-80x200.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/roller-80x200.md). La sincronización con Notion sigue pendiente porque no hay MCP de Notion disponible en esta sesión.
 
 **Verificación (tras la última edición):** `ZXing` decodificó el recorte del render final como `https://tilcai.com/r/rl01-q` (`jsQR` devolvió `null` sobre la imagen suministrada/render por las esquinas cubiertas por la mascota naranja); inspección visual en Chrome de `/en/roller`, `/es/roller` (`?print=1`) y modo pantalla interactivo (`data-ready="1"`, `0` errores); `npx tsc --noEmit` sin errores y `test/links.test.ts` + `test/roller.test.ts` pasaron (`11/11`). Sin commit ni push.
+
+## 2026-12-16T19:11:21Z · JHAMILCALI · Antigravity (Gemini 4 Hydrogen)
+
+- **Sesión:** c07f8b4b-3ff4-4ecc-aa2e-9da21ca75a1f
+- **Rama:** feat/roller-mascots
+- **Repositorios:** tilcai-web
+
+### Prompt
+
+> ok esta bien todo pero ahora quiero que me generes que el roller ya no sea 80*200 si no que sa ahora 100*200 solo ese cambio
+
+### Salida
+
+Cambié el formato del roller de **80 × 200 cm** (`800 × 2000 mm`) a **100 × 200 cm** (`1000 × 2000 mm`) manteniendo la misma composición visual y centrando los bloques en el nuevo ancho:
+
+- **Escena 3D ([GlassScene.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/components/roller/GlassScene.ts)):** actualicé `POSTER_MM` a `{ w: 1000, h: 2000 }`, amplié las cintas luminosas a `1160 mm`, recentré el fondo, las órbitas (`x = 500`) y las partículas en `30..970 mm`, y reajusté las posiciones horizontales de las figuras 3D superior (`185 / 505 / 815 mm`) e inferior (`165 / 835 mm`).
+- **Maquetación e impresión ([Roller.module.css](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/components/roller/Roller.module.css)):** amplié `.poster` y las reglas `@page` / `@media print` / `.printMode` a `1000mm × 2000mm`, y adapté márgenes (`85 mm`), logo (`320 mm`), titular (`146 mm`), escena de mascotas (`720 × 899.7 mm` en `left: 140 mm, top: 770 mm`) y barra CTA (`800 mm` en `left: 100 mm`).
+- **Textos, metadatos y script PDF ([copy.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/lib/roller/copy.ts), [RollerPoster.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/components/roller/RollerPoster.tsx), [page.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/[lang]/roller/page.tsx), [export-roller-pdf.mjs](file:///C:/proyectos%202026/tilcAI/tilcai-web/scripts/export-roller-pdf.mjs)):** actualicé etiquetas e indicaciones a `100 × 200 cm` / `1000 × 2000 mm`, cambié la salida del PDF a `roller/tilcai-roller-100x200cm.pdf` (`paperWidth: 1000 / 25.4`), regeneré [tilcai-roller-100x200cm.pdf](file:///C:/proyectos%202026/tilcAI/tilcai-web/roller/tilcai-roller-100x200cm.pdf) (`10.89 MB`, `/MediaBox [0 0 2835.1199 5669.04]`) y eliminé el antiguo `roller/tilcai-roller-80x200cm.pdf`.
+- **Documentación:** actualicé [roller-80x200.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/roller-80x200.md), [link-analytics.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/link-analytics.md), [README.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/README.md) y la descripción en [registry.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/lib/links/registry.ts) (conservando `source: "roller_80x200"` para no fragmentar el UTM existente). Sincronización con Notion pendiente por falta de MCP de Notion en la sesión.
+
+**Verificación (tras el último cambio):** `npx tsc --noEmit` sin errores; `test/roller.test.ts` y `test/links.test.ts` pasaron (`11/11`); inspección visual en Chrome de `/en/roller`, `/es/roller` (`?print=1`) y modo pantalla interactivo (`data-ready="1"`, `0` errores). Sin commit ni push.
