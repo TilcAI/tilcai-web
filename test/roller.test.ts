@@ -8,14 +8,14 @@ import { ROLLER_COPY, ROLLER_HOST, ROLLER_LINK_CODE } from "../src/lib/roller/co
 
 const root = new URL("../", import.meta.url);
 
-test("the roller link rl01 is registered and encodes as a compact QR v3 (29x29) symbol", () => {
+test("the roller link rl01 is registered and encodes as a lowercase QR v4 (33x33) symbol", () => {
   const link = findLink(ROLLER_LINK_CODE);
   assert.ok(link, "rl01 is registered");
   const payload = qrPayload(ROLLER_HOST, ROLLER_LINK_CODE);
-  assert.equal(payload, "HTTPS://TILCAI.COM/R/RL01-Q");
+  assert.equal(payload, "https://tilcai.com/r/rl01-q");
   assert.equal(shortUrl(ROLLER_HOST, ROLLER_LINK_CODE), "tilcai.com/r/rl01");
   const matrix = qrMatrix(payload);
-  assert.equal(matrix.size, 29, "alphanumeric uppercase + level H fits in 29x29 modules");
+  assert.equal(matrix.size, 33, "lowercase byte mode + level H fits in 33x33 modules");
   assert.equal(matrix.dark(0, 0), true, "top-left finder outer corner is dark");
   assert.equal(matrix.dark(3, 3), true, "top-left finder center is dark");
 });

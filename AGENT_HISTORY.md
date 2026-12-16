@@ -3302,3 +3302,221 @@ Rediseñé el roller (`80 × 200 cm`) siguiendo la composición de la imagen 1 e
 ### Salida
 
 Creé la subrama `feat/roller-mascots` a partir de `feat/roller`, confirmé todos los cambios del rediseño del roller (escena de mascotas con QR real `public/roller/mascots-qr-frame.png`, componentes y estilos del póster, escena 3D, PDF regenerado `roller/tilcai-roller-80x200cm.pdf`, pruebas, documentación y esta entrada de historial) con el commit `feat(roller): move QR below headline with mascots showcase` y subí la rama con `git push -u origin feat/roller-mascots`.
+
+## 2026-12-16T17:35:50Z · JHAMILCALI · Antigravity (Gemini 4 Hydrogen)
+
+- **Sesión:** c07f8b4b-3ff4-4ecc-aa2e-9da21ca75a1f
+- **Rama:** feat/roller-mascots
+- **Repositorios:** tilcai-web
+
+### Prompt
+
+> ay alguna gui de repo sobre las url de redirecionamiento?
+
+### Salida
+
+Sí. La guía principal del repositorio sobre URLs de redireccionamiento con analíticas está en [docs/link-analytics.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/link-analytics.md) (presente en `feat/roller` y en esta rama `feat/roller-mascots`, pendiente de llegar a `main`):
+
+1. **Guía de enlaces rastreados ([link-analytics.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/link-analytics.md)):**
+   - **Formato y códigos:** explica la estructura `/r/<pieza><edición>` + canal (`-q` QR, `-n` NFC, sin sufijo tecleado; p. ej. `HTTPS://TILCAI.COM/R/RL01-Q` en mayúsculas para QR compacto y `tilcai.com/r/rl01` impreso) y la tabla de piezas (`rl`, `bn`, `fl`, `st`, `mc`, `pt`, `sl`, `so`, `em`).
+   - **Alta de nuevos enlaces:** cómo registrarlos en [registry.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/lib/links/registry.ts) (`code`, `destination`, `campaign`, `source`, `medium`, `description`, `liveFrom`, `liveUntil`) y validarlos con `pnpm test`.
+   - **Redirección y métricas:** [src/app/r/[code]/route.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/r/[code]/route.ts) responde `302` con `Cache-Control: no-store` (evita `301` para no cachear escaneos), añade los UTM + `tl_visit` y registra en segundo plano los campos de [spec.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/lib/links/spec.ts) y [store.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/lib/links/store.ts) (privacidad de IP, bots y visitas `preLaunch`).
+   - **Variables y consulta:** documenta las variables `LINKS_*` (también en [.env.example](file:///C:/proyectos%202026/tilcAI/tilcai-web/.env.example)) y el resumen `GET /api/links/summary` ([src/app/api/links/summary/route.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/api/links/summary/route.ts)).
+
+2. **Redirecciones y alias de rutas del sitio:**
+   - [next.config.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/next.config.ts) define las redirecciones permanentes (`/` → `/en`, `/roadmap` → `/en/roadmap`, `/estado-construccion` → `/es/roadmap`) y los *rewrites* (`/r/:code`, `/demo` → `/es/demo`, `/aliados` → `/es/aliados`, `/roller` → `/es/roller`).
+   - [README.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/README.md) resume la tabla de rutas y menciona en *Deployment* que `https://tilcai.com` redirige a `www`.
+
+No modifiqué código ni configuración (solo añadí esta entrada en [AGENT_HISTORY.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/AGENT_HISTORY.md), sin commit ni push).
+
+## 2026-12-16T17:51:11Z · JHAMILCALI · Codex (GPT-6)
+
+- **Sesión:** n/d
+- **Rama:** feat/roller-mascots
+- **Repositorios:** tilcai-web
+
+### Prompt
+
+> ok genera un redirecion para el QR para lo que es el roller por que pondremos hay las redes sociales y otras
+>   cositas como un link tre solo la URL donde se redirecionara para el baner
+
+### Salida
+
+Destino preparado: **https://www.tilcai.com/links**
+
+El QR actual enviará allí. Temporalmente redirige a la web hasta agregar las redes y demás enlaces.
+
+Verificado localmente: 11 pruebas y TypeScript correctos. Pendiente de despliegue y sincronización con Notion; ESLint bloqueado por incompatibilidad con TypeScript 7.
+
+## 2026-12-16T17:54:51Z · JHAMILCALI · Codex (GPT-6)
+
+- **Sesión:** n/d
+- **Rama:** feat/roller-mascots
+- **Repositorios:** tilcai-web
+
+### Prompt
+
+> pero revisaste docs/link-analytics.md esto como guia como deve de ser
+
+### Salida
+
+Sí, la revisé. Mi respuesta anterior debía distinguir estas dos URLs:
+
+- **Dentro del QR:** `HTTPS://TILCAI.COM/R/RL01-Q`.
+- **Página de destino:** `https://www.tilcai.com/links`.
+
+Según [la guía](</C:/proyectos 2026/tilcAI/tilcai-web/docs/link-analytics.md>), el enlace del QR registra la visita y responde **302** con `no-store`, UTM y `tl_visit`. `/links` será la página de redes; por ahora redirige temporalmente a `/es`.
+
+Los cambios siguen pendientes de despliegue.
+
+## 2026-12-16T18:10:12Z · JHAMILCALI · Codex (GPT-6)
+
+- **Sesión:** n/d
+- **Rama:** feat/roller-mascots
+- **Repositorios:** tilcai-web
+- **Registro recuperado:** turno interrumpido anterior; la fecha corresponde al registro al retomar, porque la hora exacta de recepción no está expuesta.
+
+### Prompt
+
+> Sí, la revisé. Mi respuesta anterior debía distinguir estas dos URLs:
+>
+> - Dentro del QR: HTTPS://TILCAI.COM/R/RL01-Q.
+> - Página de destino: https://www.tilcai.com/links.
+
+### Salida
+
+El turno fue interrumpido antes de emitir una respuesta final. No se ejecutaron herramientas ni se realizaron cambios para ese turno.
+
+## 2026-12-16T18:10:12Z · JHAMILCALI · Codex (GPT-6)
+
+- **Sesión:** n/d
+- **Rama:** feat/roller-mascots
+- **Repositorios:** tilcai-web
+
+### Prompt
+
+> - Dentro del QR: HTTPS://TILCAI.COM/R/RL01-Q.
+> - Página de destino: https://www.tilcai.com/links.
+> si quiero que hagas el QR que redirecione asi como lo estas planeando por el momento en local quiero ver el QR
+
+### Salida
+
+Ya puedes verlo en local:
+
+- [Ver el QR](http://localhost:3001/roller/qr-rl01.png)
+- [Verlo en el roller](http://localhost:3001/es/roller)
+- [Probar la redirección local](http://localhost:3001/R/RL01-Q)
+
+El QR contiene `HTTPS://TILCAI.COM/R/RL01-Q`. Escanearlo abre el dominio público; para probarlo sin desplegar, usa el tercer enlace.
+
+QR decodificado correctamente; 11 pruebas y TypeScript correctos. Documentación local actualizada; Notion pendiente por falta de conexión.
+
+## 2026-12-16T18:19:32Z · JHAMILCALI · Codex (GPT-6)
+
+- **Sesión:** n/d
+- **Rama:** feat/roller-mascots
+- **Repositorios:** tilcai-web
+
+### Prompt
+
+> http://localhost:3001/es?tl_visit=[REDACTADO]
+> por que me redireciona asi
+
+### Salida
+
+Porque dejé configurado este recorrido temporal:
+
+`/R/RL01-Q → /links → /es`
+
+- `/es` es la portada en español.
+- `tl_visit=...` es el identificador del escaneo para las analíticas de la guía.
+
+La página de redes todavía está pendiente; por eso `/links` te envía a la portada. Para que termine en `/links`, hay que crear esa página y retirar la redirección temporal.
+
+## 2026-12-16T18:21:56Z · JHAMILCALI · Codex (GPT-6)
+
+- **Sesión:** n/d
+- **Rama:** feat/roller-mascots
+- **Repositorios:** tilcai-web
+
+### Prompt
+
+> http://localhost:3001/roller/qr-rl01.png por que es png?
+
+### Salida
+
+Es PNG porque es la **imagen del QR**, para verla y descargarla. Al escanearla abre `HTTPS://TILCAI.COM/R/RL01-Q`.
+
+Para el banner también tienes el [SVG vectorial](http://localhost:3001/roller/qr-rl01.svg), que se amplía sin perder nitidez.
+
+## 2026-12-16T18:23:51Z · JHAMILCALI · Codex (GPT-6)
+
+- **Sesión:** n/d
+- **Rama:** feat/roller-mascots
+- **Repositorios:** tilcai-web
+
+### Prompt
+
+> HTTPS://TILCAI.COM/R/RL01-Q pregunta cuando escanen esto podemos redirecionar a otras paginas igual?
+
+### Salida
+
+Sí. **Podemos cambiar el destino sin cambiar el QR ni reimprimir el banner.**
+
+Ahora está configurado para `/links`; después podemos enviarlo a otra página de TilcAI actualizando el destino y publicando el cambio.
+
+Para varias redes o webs externas, `/links` puede mostrarlas como un Linktree. El QR seguirá siendo `HTTPS://TILCAI.COM/R/RL01-Q`.
+
+## 2026-12-16T18:25:26Z · JHAMILCALI · Codex (GPT-6)
+
+- **Sesión:** n/d
+- **Rama:** feat/roller-mascots
+- **Repositorios:** tilcai-web
+
+### Prompt
+
+> pero que la HTTPS://TILCAI.COM/R/RL01-Q sea en minusculas normal
+
+### Salida
+
+Listo: **`https://tilcai.com/r/rl01-q`**, todo en minúsculas.
+
+[Ver QR actualizado](http://localhost:3001/roller/qr-rl01.png) · [Ver roller](http://localhost:3001/es/roller)
+
+Regeneré PNG, SVG y PDF; lectura y redirección verificadas. Notion sigue pendiente por falta de conexión.
+
+:codex-file-citation{path="C:/proyectos 2026/tilcAI/tilcai-web/roller/tilcai-roller-80x200cm.pdf" purpose="output"}
+
+## 2026-12-16T18:34:32Z · JHAMILCALI · Codex (GPT-6)
+
+- **Sesión:** n/d
+- **Rama:** feat/roller-mascots
+- **Repositorios:** tilcai-web
+
+### Prompt
+
+> ok crea la pagina /links con los link de tilcai como un linktree
+
+### Salida
+
+Lista en **[http://localhost:3001/links](http://localhost:3001/links)**.
+
+Incluye web, Telegram, X, contacto, demo, documentación, GitHub y roadmap, con selector ES/EN y diseño adaptable a móviles. El QR ya llega a esta página.
+
+Verificado: compilación, 11 pruebas y revisión móvil/escritorio. Notion pendiente por falta de conexión.
+
+## 2026-12-16T18:44:04Z · JHAMILCALI · Antigravity (Gemini 4 Hydrogen)
+
+- **Sesión:** c07f8b4b-3ff4-4ecc-aa2e-9da21ca75a1f
+- **Rama:** feat/roller-mascots
+- **Repositorios:** tilcai-web
+
+### Prompt
+
+> como veras ya esta todo echo pero has commit segun lo que hicimos por el momento
+
+### Salida
+
+Confirmé en la rama `feat/roller-mascots` todos los cambios acumulados (la nueva página `/links` en `src/app/[lang]/links/` con metadatos y sitemap, el enlace rastreado `https://tilcai.com/r/rl01-q` en minúsculas apuntando a `/links`, los activos `public/roller/qr-rl01.{png,svg}`, documentación, pruebas y este historial) mediante el commit `feat(links): add /links hub and lowercase rl01 QR redirect` (sin `push`).
+
+Antes de confirmar detecté que el QR v4 en minúsculas (`33 × 33`) fallaba en `jsQR` al superponerse con la mascota naranja, así que ajusté `.qrInner` en `src/components/roller/Roller.module.css` a `318 × 318 mm` (con margen derecho/inferior de `10 mm`), actualicé `docs/roller-80x200.md` y regeneré `roller/tilcai-roller-80x200cm.pdf` (`10.16 MB`, `800 × 2000 mm`). Verificado tras la última edición: `jsQR` y `ZXing` decodifican el render del roller como `https://tilcai.com/r/rl01-q`, `npx tsc --noEmit` pasa sin errores y `test/links.test.ts` + `test/roller.test.ts` pasan (`11/11`). La sincronización con Notion sigue pendiente porque no hay MCP de Notion disponible en esta sesión.

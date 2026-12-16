@@ -37,7 +37,7 @@ export const PIECE_KINDS = {
 export const TRACKED_LINKS: readonly TrackedLink[] = [
   {
     code: "rl01",
-    destination: "/es",
+    destination: "/links",
     campaign: "roller_glass_2026",
     source: "roller_80x200",
     medium: "print",

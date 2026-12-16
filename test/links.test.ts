@@ -13,10 +13,11 @@ test("a code is read in any casing, and its suffix says how the visitor came", (
   assert.equal(parseLinkCode("../etc"), null);
 });
 
-test("the QR payload fits QR alphanumeric mode and points at the same link", () => {
+test("the QR payload is lowercase and retains the scan channel", () => {
   const payload = qrPayload("tilcai.com", "rl01");
-  assert.equal(payload, "HTTPS://TILCAI.COM/R/RL01-Q");
-  assert.match(payload, /^[0-9A-Z $%*+\-./:]+$/);
+  assert.equal(payload, "https://tilcai.com/r/rl01-q");
+  assert.equal(qrPayload("TILCAI.COM", "RL01"), payload);
+  assert.deepEqual(parseLinkCode(new URL(payload).pathname.split("/").at(-1)!), { code: "rl01", channel: "qr" });
   assert.equal(shortUrl("TILCAI.COM", "RL01"), "tilcai.com/r/rl01");
 });
 
@@ -35,7 +36,7 @@ test("every registered link has a unique, well-formed code and a local destinati
 
 test("the destination carries the UTM set and the visit id", () => {
   const url = new URL(destinationUrl(findLink("rl01")!, "https://www.tilcai.com", "visit-1", "qr"));
-  assert.equal(url.pathname, "/es");
+  assert.equal(url.pathname, "/links");
   assert.equal(url.searchParams.get("utm_medium"), "print");
   assert.equal(url.searchParams.get("utm_content"), "rl01_qr");
   assert.equal(url.searchParams.get("tl_visit"), "visit-1");

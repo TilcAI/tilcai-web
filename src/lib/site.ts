@@ -9,6 +9,7 @@ export const paths = {
   roadmap: (lang: Locale) => `/${lang}/roadmap`,
   demo: (lang: Locale) => (lang === "es" ? "/demo" : "/en/demo"),
   allies: (lang: Locale) => (lang === "es" ? "/aliados" : "/en/aliados"),
+  links: (lang: Locale) => (lang === "es" ? "/links" : "/en/links"),
   monitor: (lang: Locale) => `/${lang}/monitor`,
   section: (lang: Locale, id: string) => `/${lang}#${id}`,
 };
@@ -20,6 +21,7 @@ export const contact = {
   email: "contacto@tilcai.com",
   telegramUrl: "https://t.me/+CfbYnvPNXTo2OGMx",
   telegramName: "Telegram",
+  githubUrl: "https://github.com/TilcAI",
 } as const;
 
 export const otherLocale = (lang: Locale): Locale => (lang === "en" ? "es" : "en");

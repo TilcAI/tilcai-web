@@ -7,7 +7,7 @@ flyer, sticker, merch, publicación). Implementación: [`src/app/r/[code]/route.
 ## 1. Anatomía del enlace
 
 ```
-QR (lo que se escanea)      HTTPS://TILCAI.COM/R/RL01-Q
+QR (lo que se escanea)      https://tilcai.com/r/rl01-q
 Texto impreso (se teclea)   tilcai.com/r/rl01
                                          │ │ │  └─ canal: -q = QR · -n = NFC · sin sufijo = tecleado
                                          │ │ └──── edición de la pieza (01–99)
@@ -28,10 +28,10 @@ Reglas:
 1. **Un código por pieza física o ubicación, nunca reutilizado.** Si se reimprime con cambios
    (otro texto, otro evento, otra ciudad), es una edición nueva: `rl02`. Así cada cifra
    corresponde a una sola pieza.
-2. **El QR va en MAYÚSCULAS.** `HTTPS://TILCAI.COM/R/RL01-Q` entra entero en el modo
-   alfanumérico del QR (0-9, A-Z, `$%*+-./:` y espacio), que es ~40 % más denso que el modo
-   byte: menos módulos, módulos más grandes y lectura desde más lejos. El servidor acepta
-   cualquier combinación de mayúsculas y minúsculas.
+2. **El QR usa la URL en minúsculas:** `https://tilcai.com/r/rl01-q`, por indicación del
+   usuario (2026-12-16). Sustituye la recomendación anterior de mayúsculas. Se codifica en
+   modo byte; este enlace con corrección H ocupa una matriz de 33 × 33 módulos (versión 4).
+   El servidor también acepta los enlaces anteriores en mayúsculas.
 3. **Nada de parámetros en el QR.** Las UTM las añade el servidor al redirigir; el QR queda corto
    y la campaña se puede corregir después sin reimprimir.
 4. **Corrección de errores H** (30 %) cuando el QR lleva el isotipo al centro; **M** si no.
@@ -48,7 +48,7 @@ Reglas:
    ```ts
    {
      code: "rl01",
-     destination: "/es",                // ruta del sitio, sin dominio ni UTM
+     destination: "/links",             // ruta del sitio, sin dominio ni UTM
      campaign: "roller_glass_2026",     // utm_campaign: iniciativa + año, snake_case
      source: "roller_80x200",           // utm_source: la pieza
      medium: "print",                   // utm_medium: print | merch | social | email | partner
@@ -127,10 +127,44 @@ dispositivo, SO, país y ciudad (`&raw=1` añade las visitas).
 | Dato           | Valor                                                     |
 | -------------- | --------------------------------------------------------- |
 | Código         | `rl01`                                                    |
-| QR             | `HTTPS://TILCAI.COM/R/RL01-Q` (QR versión 3, 29 × 29, corrección H, isotipo al centro) |
+| QR             | `https://tilcai.com/r/rl01-q` (QR versión 4, 33 × 33, corrección H, isotipo al centro) |
 | Texto impreso  | `tilcai.com/r/rl01`                                       |
-| Destino        | `https://www.tilcai.com/es?utm_source=roller_80x200&utm_medium=print&utm_campaign=roller_glass_2026&utm_content=rl01_qr&tl_visit=…` |
+| Destino        | `https://www.tilcai.com/links?utm_source=roller_80x200&utm_medium=print&utm_campaign=roller_glass_2026&utm_content=rl01_qr&tl_visit=…` |
 | Diseño         | `/es/roller` · exportación PDF 80 × 200 cm (ver [`roller-80x200.md`](roller-80x200.md)) |
 
 Verificación del QR: `pnpm roller:pdf` y luego decodificar el PDF rasterizado con zxing
 (`python3 -c "import zxingcpp…"`) o escanear la pantalla con el móvil.
+
+### Página de redes y recursos · 2026-12-16
+
+`https://www.tilcai.com/links` sirve la página de enlaces de TilcAI con HTTP **200**. Sustituye
+la redirección provisional a `/es`. El recorrido es `/r/rl01-q` → `/links`; el salto sigue
+siendo **302**, registra la interacción y conserva los parámetros UTM y `tl_visit`.
+El QR del roller y su PDF mantienen el payload en minúsculas.
+
+`next.config.ts` reescribe `/links` a `/es/links` sin cambiar la URL visible. La versión
+inglesa es `/en/links`. Implementación, contenido y verificaciones: [links.md](links.md).
+Estos cambios aún no se han desplegado. La sincronización de esta documentación con Notion
+queda pendiente porque no hay MCP de Notion disponible en esta sesión.
+
+Para verificar el recorrido completo en local, `src/app/r/[code]/route.ts` usa el origen de la
+petición cuando `NODE_ENV=development` y no hay `NEXT_PUBLIC_SITE_URL` configurada. En producción
+se mantiene `https://www.tilcai.com` como origen por defecto. El payload impreso no cambia:
+escanearlo abre el dominio público. La prueba local con el navegador termina en `/links` con
+HTTP **200**, conservando UTM y `tl_visit`. Las imágenes PNG y SVG del QR están disponibles en
+`/roller/qr-rl01.png` y `/roller/qr-rl01.svg` (ver [roller-80x200.md](roller-80x200.md)).
+
+### URL en minúsculas · 2026-12-16
+
+Por indicación del usuario, `qrPayload()` genera `https://tilcai.com/r/rl01-q` en minúsculas.
+Se actualizaron los ejemplos de esta guía y se regeneraron el PNG (615 × 615 px), el SVG
+y el PDF del roller. El QR pasa a versión 4, 33 × 33 módulos, modo byte y corrección H.
+El código sigue siendo `rl01`, canal `qr`, destino `/links`; los enlaces antiguos en
+mayúsculas se aceptan por compatibilidad.
+
+Verificación: jsQR decodificó el PNG final y ZXing decodificó el QR rasterizado del PDF
+con las mascotas superpuestas, devolviendo exactamente `https://tilcai.com/r/rl01-q`.
+Se revisó visualmente el PDF de una página de 800 × 2000 mm; las 11 pruebas de enlaces y
+roller y `tsc --noEmit` pasaron. Las rutas en minúsculas y mayúsculas completan el recorrido
+local a `/links` con las analíticas conservadas. La sincronización con Notion sigue
+pendiente por falta de conexión.

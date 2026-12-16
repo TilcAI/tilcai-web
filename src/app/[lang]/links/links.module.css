@@ -1,0 +1,222 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse 750px 600px at 50% -120px, #6f4cff30, transparent 80%),
+    radial-gradient(ellipse 550px 750px at calc(50% + 440px) 75%, #4bded50a, transparent 75%),
+    #0c0a1d;
+}
+
+.page::before,
+.page::after {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+}
+
+.page::before {
+  inset: 0;
+  opacity: 0.23;
+  background-image: radial-gradient(#b8a3ff55 0.7px, transparent 0.7px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(transparent, #000 25%, #000 65%, transparent);
+}
+
+.page::after {
+  top: 160px;
+  left: calc(50% - 560px);
+  width: 1120px;
+  height: 1120px;
+  border: 1px solid #a994ff0c;
+  border-radius: 50%;
+  box-shadow: 0 0 0 130px #a994ff04, 0 0 0 260px #a994ff03;
+}
+
+.shell {
+  width: min(520px, calc(100% - 40px));
+  margin-inline: auto;
+  padding-block: 26px 32px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.official {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #c0b9d4;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.official > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #66dfd8;
+  box-shadow: 0 0 12px #66dfd84d;
+}
+
+.languages {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid #ffffff14;
+  border-radius: 12px;
+  padding: 3px;
+  background: #ffffff03;
+}
+
+.languages a {
+  display: grid;
+  min-width: 44px;
+  min-height: 44px;
+  place-items: center;
+  border-radius: 8px;
+  color: #aaa3bd;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  transition: color 160ms, background 160ms;
+}
+
+.languages a[aria-current="page"] {
+  background: #ffffff10;
+  color: #fff;
+}
+
+.languages a:hover { background: #ffffff0c; color: #fff; }
+
+.profile {
+  padding: 30px 12px 29px;
+  text-align: center;
+}
+
+.avatar {
+  display: grid;
+  width: 94px;
+  height: 94px;
+  margin: 0 auto 20px;
+  place-items: center;
+  border: 1px solid #a994ff66;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #38276a, #17112e 78%);
+  box-shadow: inset 0 1px 0 #ffffff29, 0 0 0 7px #a994ff06, 0 12px 50px #00000040;
+  transform: rotate(-5deg);
+}
+
+.avatar img { width: 66px; height: 66px; transform: rotate(5deg); }
+
+.profile h1 { font-size: 40px; font-weight: 700; letter-spacing: -0.055em; line-height: 1.2; }
+.profile h1 > span { color: #66dfd8; }
+.tagline { margin-top: 10px; color: #eee9fa; font-size: 16px; font-weight: 500; line-height: 1.5; }
+.intro { max-width: 340px; margin: 10px auto 0; color: #aaa3bd; font-size: 14px; line-height: 1.7; text-wrap: pretty; }
+
+.linkList { display: grid; gap: 10px; }
+
+.card {
+  position: relative;
+  display: flex;
+  min-height: 82px;
+  align-items: center;
+  gap: 16px;
+  padding: 17px 20px;
+  border: 1px solid #ffffff12;
+  border-radius: 18px;
+  background: linear-gradient(115deg, #ffffff04, #ffffff00), #181528;
+  color: #f8f6ff;
+  box-shadow: 0 3px 12px #0000000a;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: #a994ff66;
+  background: #211b37;
+  color: #fff;
+  box-shadow: 0 8px 28px #00000026;
+}
+
+.card:focus-visible,
+.languages a:focus-visible,
+.footer a:focus-visible { outline: 2px solid #66dfd8; outline-offset: 5px; }
+
+.featured {
+  min-height: 96px;
+  margin-bottom: 5px;
+  border-color: #b7a3ff66;
+  background: radial-gradient(ellipse at right top, #a994ff33, transparent 70%), linear-gradient(115deg, #6640d0, #4d2ca1);
+  box-shadow: inset 0 1px 0 #ffffff1c, 0 8px 36px #5b33d018;
+}
+
+.featured:hover { border-color: #d0c2ff99; background: linear-gradient(115deg, #7450de, #5936b4); }
+
+.cardIcon {
+  display: grid;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid #ffffff0d;
+  border-radius: 13px;
+  color: #c5b7ff;
+  background: #a994ff0a;
+}
+
+.cardIcon svg { width: 23px; height: 23px; }
+.cardIcon[data-icon="telegram"] { color: #83d3ff; background: #83d3ff0a; }
+.cardIcon[data-icon="x"] { color: #f1edf9; }
+.cardIcon[data-icon="mail"] { color: #77ded5; background: #77ded50a; }
+.featured .cardIcon { border-color: #ffffff1f; color: #fff; background: #ffffff0f; }
+
+.cardCopy { display: grid; min-width: 0; gap: 4px; }
+.cardCopy strong { font-size: 15px; font-weight: 600; line-height: 1.4; }
+.cardCopy > span { color: #afa8c2; font-size: 12px; line-height: 1.5; }
+.featured .cardCopy > span { color: #e4d9ff; }
+.arrow { flex: 0 0 19px; width: 19px; height: 19px; margin-left: auto; color: #aaa0bf; }
+.arrow svg { display: block; width: 100%; height: 100%; }
+.featured .arrow { color: #e9e0ff; }
+
+.resources { margin-top: 27px; }
+.resources h2 { margin-bottom: 13px; color: #b7aecb; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; }
+.resources ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.compact { min-height: 107px; flex-wrap: wrap; gap: 10px; padding: 17px; }
+.compact .cardIcon { flex-basis: 28px; width: 28px; height: 28px; border: 0; border-radius: 0; background: transparent; }
+.compact .cardIcon svg { width: 22px; height: 22px; }
+.compact .cardCopy { flex: 0 0 100%; order: 1; gap: 3px; }
+.compact .cardCopy strong { font-size: 14px; }
+.compact .cardCopy > span { font-size: 12px; }
+.compact .arrow { align-self: flex-start; }
+
+.footer { display: grid; justify-items: center; gap: 17px; margin-top: 28px; }
+.footer a { display: inline-flex; min-height: 44px; align-items: center; gap: 9px; color: #b5abc9; font-size: 12px; }
+.footer a:hover { color: #e0d6f8; }
+.footer svg { width: 16px; height: 16px; }
+.footer .signature { min-height: 30px; color: #9489ac; font-family: var(--mono); font-size: 11px; letter-spacing: 0.02em; }
+
+@media (min-width: 900px) {
+  .shell { padding-top: 34px; }
+  .profile { padding-top: 36px; padding-bottom: 34px; }
+}
+
+@media (max-width: 360px) {
+  .shell { width: calc(100% - 28px); }
+  .profile { padding-inline: 2px; }
+  .card { gap: 12px; padding-inline: 15px; }
+  .cardCopy > span { font-size: 11px; }
+  .compact { padding: 15px; }
+  .compact .cardCopy strong { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .languages a { transition: none; }
+  .card:hover { transform: none; }
+}

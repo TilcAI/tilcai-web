@@ -12,8 +12,8 @@ export type LinkChannel = "qr" | "typed" | "nfc";
 const CHANNEL_SUFFIX: Record<string, LinkChannel> = { q: "qr", n: "nfc" };
 
 /**
- * `RL01-Q`, `rl01-q`, `rl01` → `{ code: "rl01", channel }`. QR codes are printed in uppercase
- * (QR alphanumeric mode is ~40 % denser than byte mode), so codes are case-insensitive.
+ * `RL01-Q`, `rl01-q`, `rl01` → `{ code: "rl01", channel }`. Codes are case-insensitive so
+ * previously generated uppercase QR links keep working alongside the lowercase URLs.
  */
 export function parseLinkCode(raw: string): { code: string; channel: LinkChannel } | null {
   const match = /^([a-z]{2}\d{2})(?:-([a-z]))?$/.exec(decodeURIComponent(raw).trim().toLowerCase());
@@ -22,8 +22,8 @@ export function parseLinkCode(raw: string): { code: string; channel: LinkChannel
   return channel ? { code: match[1]!, channel } : null;
 }
 
-/** The URL that goes inside a QR: uppercase so the whole string fits QR alphanumeric mode. */
-export const qrPayload = (host: string, code: string): string => `HTTPS://${host.toUpperCase()}/R/${code.toUpperCase()}-Q`;
+/** The URL that goes inside a QR, in the lowercase format requested for the roller. */
+export const qrPayload = (host: string, code: string): string => `https://${host.toLowerCase()}/r/${code.toLowerCase()}-q`;
 
 /** The URL printed for people to type. */
 export const shortUrl = (host: string, code: string): string => `${host.toLowerCase()}/r/${code.toLowerCase()}`;

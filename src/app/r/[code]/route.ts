@@ -71,7 +71,7 @@ export async function GET(request: Request, ctx: { params: Promise<{ code: strin
 
   after(() => linkStore().record(visit));
 
-  const base = process.env.NEXT_PUBLIC_SITE_URL || siteUrl;
+  const base = process.env.NEXT_PUBLIC_SITE_URL || (process.env.NODE_ENV === "development" ? new URL(request.url).origin : siteUrl);
   return new Response(null, {
     status: 302,
     headers: {

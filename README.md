@@ -70,7 +70,8 @@ pnpm test         # node --experimental-strip-types --test test/*.test.ts
 | `/en/monitor`, `/es/monitor` | Backend monitor: resources, alerts and events reported by TilcAI's backend (see [Backend monitor](#backend-monitor)). Not linked from the site and not indexed |
 | `/api/monitor/*` | The monitor's API: `events` (ingest and feed), `summary`, `stream` (Server-Sent Events) and `session` |
 | `/roller`, `/es/roller`, `/en/roller` | Interactive 3D Fluent glassmorphism roller banner (80 × 200 cm, Three.js + Anime.js) with 1:1 PDF export (`pnpm roller:pdf`). Details: [docs/roller-80x200.md](docs/roller-80x200.md) |
-| `/r/[code]`, `/api/links/summary` | Tracked short links & QR interaction analytics (e.g. `tilcai.com/r/rl01` / `HTTPS://TILCAI.COM/R/RL01-Q`). Guidelines: [docs/link-analytics.md](docs/link-analytics.md) |
+| `/r/[code]`, `/api/links/summary` | Tracked short links & QR interaction analytics (e.g. `tilcai.com/r/rl01` / `https://tilcai.com/r/rl01-q`). Guidelines: [docs/link-analytics.md](docs/link-analytics.md) |
+| `/links`, `/es/links`, `/en/links` | TilcAI's link hub: website, community, X, contact, demo, docs, GitHub and roadmap. The roller QR lands here with tracking parameters. Details: [docs/links.md](docs/links.md) |
 
 Both languages are generated statically (`generateStaticParams`); any other language segment returns 404.
 The landing's `#demo` section shows three fixed policy scenarios. It does not call `tilcai-core` or a payment network.

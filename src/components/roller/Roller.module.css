@@ -129,8 +129,9 @@
 }
 .qrInner {
   position: relative;
-  width: 344mm;
-  height: 344mm;
+  width: 318mm;
+  height: 318mm;
+  margin: 0 10mm 10mm 0;
   overflow: hidden;
   border-radius: 16mm;
 }
