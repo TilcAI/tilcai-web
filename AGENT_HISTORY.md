@@ -3041,3 +3041,174 @@ El error de hidratación no viene del código: los atributos `bis_skin_checked`,
 ### Salida
 
 Google Search solo muestra un favicon cuyo lado sea múltiplo de 48 px; el sitio publicado declaraba 64 px (`favicon.ico`), 32 px y 180 px (apple-touch), así que caía al globo. Generé `public/brand/icon-48.png`, `icon-96.png` e `icon-192.png` desde `icon-512.png` y los declaré primero en `icons` de `src/app/[lang]/layout.tsx` (se mantienen los anteriores para navegadores). Comprobé en local que los `<link rel="icon">` salen en /es y /en y que los archivos responden 200. Hace falta desplegar y luego pedir a Google que vuelva a rastrear la portada en Search Console; el cambio en los resultados tarda de días a semanas. `npx tsc --noEmit` pasó. Sin commit.
+## 2026-11-18T20:21:12+00:00 · SaulChoque · Codex
+
+- **Sesión:** n/d
+- **Rama:** main
+- **Repositorios:** tilcai-web; demás proyectos indicados en el inventario local de la aplicación
+
+### Prompt
+
+> ok, agrega a las reglas de agentes (codex, claude, antigravity, opencode) correspondientes de los repositorios de optus y de todos los proyectos/repositorios de este equipo una regla para 'crear/actualizar la documentacion del repositorio usando el mcp de notion disponible para la tarea ' ejemplo, en el directorio '/run/media/nobarasaul/NV3aca/proyectos/optus/optipagos/' hay dos mcps 'notion_business_docs' y 'notion_dev_docs' para documentos de negocio y desarrollo respectivamente, en cada repositorio habra dos mcps similares para la documentacion (los de tilcai ya estan configurados)
+> 
+> copia los mcps de notion ''notion_business_docs' y 'notion_dev_docs' ' para claude, codex y antogravity de  '/run/media/nobarasaul/NV3aca/proyectos/optus/optipagos/'  a todas las carpetas del directorio ~/proyectos  para seguir la misma estructura en todos mis proyectos, luego reemplazare sus tokens de notion por los sus respectivos docs de notion
+> 
+> ESTO YA SE IMPLEMENTO EN LOS PROYECTOS DE ssh saul-bms, puedes revisar ahi para darte una idea
+
+### Salida
+
+Listo: apliqué la regla de documentación en Notion en **135 raíces de proyectos**, incluidos Optus y los repositorios archivados.
+
+- Configuré los dos MCP para Claude, Codex y Antigravity, siguiendo `saul-bms`.
+- Conservé los MCP existentes y los tokens propios de Tilcai.
+- Validé configuraciones y reglas; guardé un respaldo.
+
+Queda reemplazar los tokens de las plantillas en las tres configuraciones de cada proyecto. Las rutas y el respaldo están en [la guía local](/run/media/nobarasaul/NV3aca/proyectos/infra_docs/NOTION_MCP_SETUP.md). No se escribió en Notion ni se hicieron commits.
+
+## 2026-12-15T03:07:32Z · SaulChoque · Antigravity (Gemini 4 Hydrogen)
+
+- **Sesión:** 7b06f735-7041-4a62-8df8-d2e0f811d18c
+- **Rama:** main
+- **Repositorios:** tilcai-web
+
+### Prompt
+
+> HAz pull de los cambios y resuelve los conflictos
+
+### Salida
+
+Se realizó el pull de `origin/main` en la rama `main` (`df64d05..be0a2f4`, fast-forward con 4 commits entrantes).
+
+- Para evitar que los cambios locales sin confirmar en [AGENTS.md](file:///run/media/nobarasaul/NV3aca/proyectos/tilcai/tilcai-web/AGENTS.md) y [AGENT_HISTORY.md](file:///run/media/nobarasaul/NV3aca/proyectos/tilcai/tilcai-web/AGENT_HISTORY.md) bloquearan el pull, se guardaron temporalmente con `git stash` y se re-aplicaron con `git stash pop`.
+- `AGENT_HISTORY.md` se fusionó automáticamente sin marcadores de conflicto (`merge=union`), conservando tanto las entradas entrantes como las locales.
+- Los cambios locales en `AGENTS.md` y `AGENT_HISTORY.md` permanecen en el árbol de trabajo sin commit.
+
+
+## 2026-12-15T03:36:54Z · SaulChoque · Antigravity (Claude Opus 5.5)
+
+- **Sesión:** 163e7b17-189a-4e6c-b1f8-9b5e6bdb3fb3
+- **Rama:** main
+- **Repositorios:** tilcai-web
+
+### Prompt
+
+> Crea un diseño de roller para tilcai en react usando librerias 3d y de particulas como threejs, anime js y la branding guide de tilcai 'https://docs.google.com/presentation/d/1CJaGxBbwX7oJGdSh7NsMq3RoCqA2oTMrDCOA5R59-So/edit?usp=sharing' '/run/media/nobarasaul/NV3aca/proyectos/tilcai/tilcai-web/' (cambiaremos la identidad visual asi que esta bien tomar libertades (a excepcion del logo, isotipo y sus lineamientos))
+> (material de inspiracion '/run/media/nobarasaul/NV3aca/proyectos/tilcai/tilcai-web/roller/inspo ' )
+> - usaremos un estilo glassmorphism tipo fluent design con figuras 3d transparentes que modifican como los elementos se ven a traves de estos
+> - crea lineamientos de creacion de enlaces para analiticas de interaccion (ip del dispositivo que la escaneo, hora, etc), usaremos estos lineamientos para crear un enlace de 'tilcai.com' especifico para el banner y medir sus interacciones
+> - crea un enlace y su qr siguiendo la guia anterior para poner en el banner (el qr debera de estar preferiblemente en la parte superior o inferior para mejor visibilidad) (el qr tambien tiene que estar estilizado con el estilo visual del roller)
+> - inserta una pildora que indique powered by stellar junto a su logo 'https://stellar.org/brand-resources'
+
+### Salida
+
+Exploración del repositorio, revisión de la guía de marca de TilcAI, material de inspiración en `roller/inspo/` y recursos oficiales de marca de Stellar; el prompt se complementó de inmediato con las medidas físicas y exportación PDF en `2026-12-15T03:37:30Z` y se completó en `2026-12-15T03:50:03Z`.
+
+## 2026-12-15T03:37:30Z · SaulChoque · Antigravity (Claude Opus 5.5)
+
+- **Sesión:** 163e7b17-189a-4e6c-b1f8-9b5e6bdb3fb3
+- **Rama:** main
+- **Repositorios:** tilcai-web
+
+### Prompt
+
+> el tamaño del roller sera de 80cm x 2m (dame la opcion de exportarlo en pdf)
+
+### Salida
+
+Se incorporó el formato físico real `800 × 2000 mm` (`80 cm × 2 m`) en la escena Three.js (`GlassScene.ts`), hoja de estilos con `@page { size: 800mm 2000mm; margin: 0 }` (`Roller.module.css`), componente `RollerPoster.tsx`, QR estilizado (`StyledQr.tsx`), lineamientos de enlaces rastreados (`docs/link-analytics.md`) y rutas `/r/[code]` + `/api/links/summary`. La ejecución continuó y se cerró en `2026-12-15T03:50:03Z`.
+
+## 2026-12-15T03:50:03Z · SaulChoque · Antigravity (Gemini 4 Carbon)
+
+- **Sesión:** 163e7b17-189a-4e6c-b1f8-9b5e6bdb3fb3
+- **Rama:** main
+- **Repositorios:** tilcai-web
+
+### Prompt
+
+> continua
+
+### Salida
+
+Listo el diseño interactivo del roller **80 cm × 200 cm** en React + Three.js + Anime.js, su sistema de enlaces rastreados con QR estilizado y la exportación 1:1 a PDF.
+
+### 1. Diseño del roller 3D (`80 × 200 cm`) y exportación a PDF
+- **Rutas interactivas:** `/roller` (alias a español), `/es/roller` y `/en/roller` (`src/app/[lang]/roller/page.tsx`, `src/lib/roller/copy.ts`).
+- **Escena 3D y partículas (`src/components/roller/GlassScene.ts`):** cuerpos geométricos 3D transparentes (`MeshPhysicalMaterial` con `transmission: 1`, `ior: 1.5`, dispersión cromática RGB e iridiscencia) que refractan la tipografía monumental trasera, acompañados de placa acrílica esmerilada estilo Fluent Design, órbitas punteadas, polvo luminoso y disolución inferior de partículas vóxel 3D.
+- **Coreografía (`src/components/roller/RollerPoster.tsx`, `Roller.module.css`):** animaciones de entrada y bucles sutiles con **Anime.js** (respetando `prefers-reduced-motion`). Respeta íntegramente el logotipo horizontal e isotipo blancos originales de TilcAI (`public/brand/tilcai-logo-white.png` y `tilcai-mark-white.png`), su proporción, contraste sobre `#090618` y área de protección, además de dejar `150 mm` libres en la base para el casete del roll-up.
+- **Píldora Powered by Stellar:** cápsula glassmorphism inferior con el logotipo vectorial oficial descargado de `stellar.org/brand-resources` (`public/roller/stellar-logo-white.svg`).
+- **Exportación a PDF (`800 × 2000 mm`):**
+  1. **Desde la interfaz:** botón **Exportar PDF (80 × 200 cm)** en la barra superior (selector de calidad `3 / 4 / 5 px/mm` + `@page { size: 800mm 2000mm; margin: 0 }`).
+  2. **Por CLI:** `pnpm roller:pdf` (`scripts/export-roller-pdf.mjs`), con el archivo ya generado y verificado en `roller/tilcai-roller-80x200cm.pdf`.
+- **Guía de diseño e impresión:** `docs/roller-80x200.md`.
+
+### 2. Lineamientos de enlaces con analíticas y QR del roller
+- **Lineamientos completos:** `docs/link-analytics.md` (anatomía `/r/<pieza><edición>` + sufijo de canal `-q`/`-n`, modo alfanumérico en mayúsculas para QR compacto, esquema `tilcai.link-visit/1`, privacidad/truncado y hash HMAC de IP, variables `LINKS_*` en `.env.example`).
+- **Enlace creado para este roller (`rl01` en `src/lib/links/registry.ts`):**
+  - **URL corta impresa:** `tilcai.com/r/rl01`
+  - **Payload del QR:** `HTTPS://TILCAI.COM/R/RL01-Q` (QR v3 `29 × 29`, corrección `H`)
+  - **Redirección y captura (`src/app/r/[code]/route.ts`):** responde `302` (`no-store`) hacia `/es` con `utm_source=roller_80x200`, `utm_medium=print`, `utm_campaign=roller_glass_2026`, `utm_content=rl01_qr` y `tl_visit=<uuid>`, registrando en segundo plano (`after()`) fecha/hora UTC, hora local y zona horaria, IP truncada + hash (e IP completa opcional bajo `LINKS_STORE_RAW_IP=1`), tipo de dispositivo/SO/navegador, país/ciudad y recurrencia.
+  - **Resumen de interacciones:** `GET /api/links/summary?code=rl01` (`src/app/api/links/summary/route.ts`).
+- **QR estilizado (`src/components/roller/StyledQr.tsx`, `src/lib/roller/qr.ts`):** ubicado en la banda superior a altura de ojos (`1,30 – 1,72 m` desde el suelo, `360 × 360 mm`), con placa esmerilada clara, módulos redondeados en gradiente noche→violeta e isotipo de TilcAI sobre placa `#090618` al centro.
+
+### 3. Verificaciones y notas
+- `npx tsc --noEmit` sin errores; `test/links.test.ts` y `test/roller.test.ts` pasan (`11/11`).
+- Verificados en vivo `GET /R/RL01-Q` (`302` con UTM) y `GET /api/links/summary?code=rl01`, así como la decodificación óptica con `zxingcpp` sobre `roller/tilcai-roller-80x200cm.pdf` (`2268 × 5669 pt` = `80 × 200 cm`).
+- **Documentación en Notion:** quedó pendiente de sincronizar porque los MCP `notion_dev_docs` y `notion_business_docs` activos en el entorno apuntan actualmente al espacio de **Optipagos**; siguiendo la regla de `AGENTS.md`, no se mezcló documentación entre proyectos y todo quedó documentado localmente en `docs/link-analytics.md`, `docs/roller-80x200.md` y `README.md`.
+
+
+## 2026-12-15T04:08:27Z · SaulChoque · Antigravity (Gemini 4 Carbon)
+
+- **Sesión:** 163e7b17-189a-4e6c-b1f8-9b5e6bdb3fb3
+- **Rama:** main
+- **Repositorios:** tilcai-web
+
+### Prompt
+
+> mueve el powered by stellar arriba al lado del logo de tilcai (tengo el servidor ejecutandose, no lo cierres)
+
+### Salida
+
+Listo: moví la píldora **Powered by Stellar** al encabezado superior junto al logotipo de TilcAI sin detener ni reiniciar tu servidor activo.
+
+- **Encabezado ([RollerPoster.tsx](file:///run/media/nobarasaul/NV3aca/proyectos/tilcai/tilcai-web/src/components/roller/RollerPoster.tsx), [Roller.module.css](file:///run/media/nobarasaul/NV3aca/proyectos/tilcai/tilcai-web/src/components/roller/Roller.module.css)):** la cápsula `POWERED BY | Stellar` ahora queda arriba a la derecha del logotipo horizontal de TilcAI, alineada ópticamente con la línea media del texto `TilcAI` y manteniendo más de `13 cm` de espacio libre entre ambas marcas sobre el campo `#090618`.
+- **Pie del roller:** la etiqueta `AGENT COMMERCE · PERMISOS VERIFICABLES / EDICIÓN 01 · RL01` pasó a una cápsula glassmorphism inferior izquierda equilibrando la cápsula `tilcai.com` a la derecha.
+- **PDF y documentación actualizados:** regeneré [tilcai-roller-80x200cm.pdf](file:///run/media/nobarasaul/NV3aca/proyectos/tilcai/tilcai-web/roller/tilcai-roller-80x200cm.pdf) conectando directamente contra tu servidor en `http://localhost:3001/es/roller` (QR verificado ópticamente con `zxingcpp`) y actualicé [roller-80x200.md](file:///run/media/nobarasaul/NV3aca/proyectos/tilcai/tilcai-web/docs/roller-80x200.md).
+
+
+## 2026-12-15T04:15:49Z · SaulChoque · Antigravity (Gemini 4 Carbon)
+
+- **Sesión:** 163e7b17-189a-4e6c-b1f8-9b5e6bdb3fb3
+- **Rama:** main
+- **Repositorios:** tilcai-web
+
+### Prompt
+
+> - no escribas la url del qr
+> - simplifica el diseño y dale mejor visibilidad a los textos (quita las tarjetas de abajo)
+> - los elementos 3d transparentes difucultan la visibilidad de los textos, muevelos entre componentes haciendo que los textos siempre esten delante)
+> - quita los textos pequeños, recuerda que tiene que ser visible a distancia
+
+### Salida
+
+Listo: simplifiqué el diseño para lectura a distancia, reubiqué las figuras 3D entre bloques y puse todos los textos en primer plano sin tocar tu servidor activo.
+
+- **Sin URL del QR escrita:** eliminé `tilcai.com/r/rl01` de la tarjeta del QR y de las líneas auxiliares; el enlace rastreado (`HTTPS://TILCAI.COM/R/RL01-Q`) queda únicamente codificado dentro del QR.
+- **Textos siempre por delante y legibles a distancia ([RollerPoster.tsx](file:///run/media/nobarasaul/NV3aca/proyectos/tilcai/tilcai-web/src/components/roller/RollerPoster.tsx), [Roller.module.css](file:///run/media/nobarasaul/NV3aca/proyectos/tilcai/tilcai-web/src/components/roller/Roller.module.css)):** pasé el titular monumental (`TU AGENTE / OPERA. / TÚ DECIDES.` a `148 mm` y `Comercio con control humano.` a `36 mm`) a la capa frontal del DOM (`z-index: 3`), siempre delante de la escena 3D (`z-index: 1`).
+- **Diseño limpio sin textos pequeños ni tarjetas inferiores ([copy.ts](file:///run/media/nobarasaul/NV3aca/proyectos/tilcai/tilcai-web/src/lib/roller/copy.ts)):** quité las tres tarjetas inferiores, la regla divisoria superior, el texto vertical lateral y las etiquetas pequeñas; en la tarjeta del QR solo queda el llamado grande `PRUEBA TILCAI` (`74 mm`) + `Escanea y conecta tu agente` (`25 mm`).
+- **Figuras 3D transparentes entre componentes ([GlassScene.ts](file:///run/media/nobarasaul/NV3aca/proyectos/tilcai/tilcai-web/src/components/roller/GlassScene.ts)):** moví los cuerpos de cristal refractivo a dos franjas libres (entre la tarjeta del QR y el titular, y debajo del titular sobre `tilcai.com`), donde refractan y dispersan cintas luminosas diagonales sin cruzar las letras.
+- **PDF y pruebas actualizados:** regeneré [tilcai-roller-80x200cm.pdf](file:///run/media/nobarasaul/NV3aca/proyectos/tilcai/tilcai-web/roller/tilcai-roller-80x200cm.pdf) contra `http://localhost:3001/es/roller` (QR verificado con `zxingcpp`), actualicé [roller-80x200.md](file:///run/media/nobarasaul/NV3aca/proyectos/tilcai/tilcai-web/docs/roller-80x200.md) y validé `npx tsc --noEmit` + [roller.test.ts](file:///run/media/nobarasaul/NV3aca/proyectos/tilcai/tilcai-web/test/roller.test.ts).
+
+
+## 2026-12-16T14:53:56Z · SaulChoque · Antigravity (Gemini 4 Hydrogen)
+
+- **Sesión:** dc0b233e-98bc-4bf3-bd7b-6e53e03f5426
+- **Rama:** feat/roller
+- **Repositorios:** tilcai-web
+
+### Prompt
+
+> sube los cambios del rooller a otra rama y haz push
+
+### Salida
+
+Listo: creé la rama `feat/roller` desde `main`, confirmé todos los cambios del roller (diseño, escena 3D, exportación a PDF, enlaces rastreados `/r/[code]`, pruebas, documentación y esta entrada de historial) con el commit `feat(roller): add 80x200cm roller poster, PDF export, and QR link analytics` y ejecuté `git push -u origin feat/roller`.

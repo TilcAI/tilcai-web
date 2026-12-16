@@ -13,10 +13,17 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    return [
-      { source: "/demo", destination: "/es/demo" },
-      { source: "/aliados", destination: "/es/aliados" },
-    ];
+    return {
+      // Tracked links (docs/link-analytics.md): QR codes are printed uppercase (`/R/RL01-Q`) and
+      // rewrite sources match case-insensitively, so every casing reaches src/app/r/[code].
+      beforeFiles: [{ source: "/r/:code", destination: "/r/:code" }],
+      afterFiles: [
+        { source: "/demo", destination: "/es/demo" },
+        { source: "/aliados", destination: "/es/aliados" },
+        { source: "/roller", destination: "/es/roller" },
+      ],
+      fallback: [],
+    };
   },
 };
 

@@ -1,0 +1,264 @@
+/* Roller 80 × 200 cm. Simplified high-visibility layout for distance reading:
+   - WebGL 3D glass & particles sit at z-index 1 in inter-component bands.
+   - All logos, QR, and typography sit strictly in front at z-index 3. */
+
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(117, 70, 255, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 0% 110%, rgba(85, 229, 222, 0.08), transparent 60%),
+    #05040f;
+  color: #f3eff9;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+
+/* ── Toolbar (screen only) ─────────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(243, 239, 249, 0.08);
+  background: rgba(9, 6, 24, 0.6);
+  backdrop-filter: blur(18px) saturate(1.4);
+  font-size: 13px;
+}
+.toolSize { font-family: var(--font-jetbrains), monospace; letter-spacing: 0.08em; opacity: 0.7; margin-right: auto; }
+.toolButton {
+  appearance: none;
+  border: 1px solid rgba(243, 239, 249, 0.18);
+  background: rgba(243, 239, 249, 0.06);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.toolButton:hover { background: rgba(243, 239, 249, 0.12); border-color: rgba(243, 239, 249, 0.32); }
+.toolButton:disabled { opacity: 0.5; cursor: progress; }
+.toolPrimary { background: linear-gradient(135deg, #7546ff, #c779ff); border-color: transparent; color: #fff; }
+.toolPrimary:hover { background: linear-gradient(135deg, #8a60ff, #d391ff); }
+.toolSelect { display: inline-flex; align-items: center; gap: 8px; opacity: 0.85; }
+.toolSelect select { background: #120c2e; color: inherit; border: 1px solid rgba(243, 239, 249, 0.18); border-radius: 8px; padding: 6px 8px; font: inherit; }
+.toolHint { width: 100%; text-align: right; font-size: 11.5px; opacity: 0.55; }
+
+.stage { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; overflow: auto; }
+.frame { position: relative; flex: none; box-shadow: 0 40px 120px -30px rgba(117, 70, 255, 0.45), 0 0 0 1px rgba(243, 239, 249, 0.08); }
+
+/* ── Poster (800 × 2000 mm) ────────────────────────────────────────────── */
+.poster {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 800mm;
+  height: 2000mm;
+  overflow: hidden;
+  transform-origin: 0 0;
+  background: #090618;
+  font-size: 20mm;
+  line-height: 1.2;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.canvas, .snapshot { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; }
+.snapshot { display: none; }
+.printMode .canvas { display: none; }
+.printMode .snapshot { display: block; }
+
+/* Header: TilcAI logo + Powered by Stellar pill beside it (> 115 mm clear space). */
+.header {
+  position: absolute;
+  top: 86mm;
+  left: 60mm;
+  right: 60mm;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.logo { width: 295mm; height: auto; display: block; }
+.header .pill { margin-bottom: 4mm; }
+
+.pill {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8.5mm;
+  height: 70mm;
+  padding: 0 16mm 0 17mm;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.05) 55%), rgba(16, 11, 42, 0.78);
+  border: 0.7mm solid rgba(243, 239, 249, 0.34);
+  box-shadow: inset 0 0.8mm 0 rgba(255, 255, 255, 0.38), 0 16mm 36mm -16mm rgba(0, 0, 0, 0.85);
+}
+.pillShine { position: absolute; top: 0; bottom: 0; left: 0; width: 30%; transform: translateX(-120%); background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent); pointer-events: none; }
+.printMode .pillShine { display: none; }
+.pillLabel { font-family: var(--font-jakarta), sans-serif; font-weight: 700; font-size: 13mm; letter-spacing: 0.12em; text-transform: uppercase; color: #f3eff9; }
+.pillDivider { width: 0.6mm; height: 30mm; background: rgba(243, 239, 249, 0.4); }
+.stellar { height: 32mm; width: auto; display: block; }
+
+/* Eye-level QR card (680 × 430 mm at y = 270 mm): clean, bold, no URL string. */
+.card {
+  position: absolute;
+  top: 270mm;
+  left: 60mm;
+  width: 680mm;
+  height: 430mm;
+  z-index: 3;
+  border-radius: 36mm;
+  display: flex;
+  align-items: center;
+  gap: 32mm;
+  padding: 30mm;
+  background:
+    radial-gradient(120% 130% at 95% 15%, rgba(199, 121, 255, 0.24), transparent 58%),
+    radial-gradient(100% 120% at 10% 90%, rgba(85, 229, 222, 0.18), transparent 55%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05) 48%, rgba(117, 70, 255, 0.22)),
+    rgba(16, 11, 44, 0.72);
+  backdrop-filter: blur(18px) saturate(1.35);
+  border: 0.7mm solid rgba(243, 239, 249, 0.3);
+  box-shadow: inset 0 0.9mm 0 rgba(255, 255, 255, 0.42), inset 0 -0.6mm 0 rgba(117, 70, 255, 0.32), 0 20mm 50mm -18mm rgba(4, 2, 14, 0.82);
+}
+.cardEdge {
+  position: absolute;
+  inset: -0.7mm;
+  border-radius: inherit;
+  padding: 0.7mm;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.88), rgba(85, 229, 222, 0.3) 30%, transparent 55%, rgba(199, 121, 255, 0.65));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.qrWrap { position: relative; flex: none; width: 370mm; height: 370mm; border-radius: 30mm; overflow: hidden; box-shadow: 0 18mm 40mm -14mm rgba(9, 6, 24, 0.8); }
+.qr { width: 100%; height: 100%; display: block; }
+.qr rect, .qr g { transform-box: fill-box; transform-origin: center; }
+.scan {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 4%;
+  height: 12mm;
+  opacity: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(85, 229, 222, 0.85), rgba(199, 121, 255, 0.85), transparent);
+  filter: blur(1.4mm);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.cardCopy { display: flex; flex-direction: column; justify-content: center; gap: 12mm; min-width: 0; }
+.scanTitle {
+  margin: 0;
+  font-family: var(--font-anton), Impact, sans-serif;
+  font-weight: 400;
+  font-size: 74mm;
+  line-height: 0.94;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 3mm 10mm rgba(9, 6, 24, 0.55);
+}
+.scanBody {
+  margin: 0;
+  font-size: 25mm;
+  font-weight: 600;
+  line-height: 1.22;
+  color: #ffffff;
+  text-shadow: 0 2mm 8mm rgba(9, 6, 24, 0.6);
+}
+.chevrons { display: flex; gap: 4mm; font-family: var(--font-jetbrains), monospace; font-size: 38mm; font-weight: 600; line-height: 0.9; color: #55e5de; }
+
+/* Monumental hero typography — strictly in front of 3D elements (y = 895..1470 mm). */
+.hero {
+  position: absolute;
+  top: 895mm;
+  left: 60mm;
+  right: 60mm;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 24mm;
+}
+.headline {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4mm;
+  font-family: var(--font-anton), Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.headlineLine {
+  display: block;
+  font-size: 148mm;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 6mm 18mm rgba(6, 4, 18, 0.85);
+}
+.headlineAccent {
+  color: #55e5de;
+}
+.subheadline {
+  margin: 0;
+  font-size: 36mm;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: #f3eff9;
+  text-shadow: 0 4mm 14mm rgba(6, 4, 18, 0.9);
+}
+
+/* Bottom brand signature above the 150 mm roller cassette bleed zone. */
+.footer {
+  position: absolute;
+  top: 1735mm;
+  left: 60mm;
+  right: 60mm;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.domain {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 78mm;
+  padding: 0 28mm;
+  border-radius: 999px;
+  font-family: var(--font-jakarta), sans-serif;
+  font-size: 36mm;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 60%), rgba(12, 8, 32, 0.78);
+  border: 0.7mm solid rgba(243, 239, 249, 0.3);
+  box-shadow: inset 0 0.8mm 0 rgba(255, 255, 255, 0.35), 0 16mm 40mm -16mm rgba(0, 0, 0, 0.85);
+}
+
+/* ── Print / PDF: one 800 × 2000 mm page, poster at 1:1 ────────────────── */
+@media print {
+  @page { size: 800mm 2000mm; margin: 0; }
+  :global(html), :global(body) { margin: 0 !important; padding: 0 !important; width: 800mm; height: 2000mm; overflow: hidden !important; background: #090618 !important; }
+  .root { position: static; display: block; background: none; }
+  .toolbar { display: none; }
+  .stage, .frame { display: block; overflow: visible; width: 800mm !important; height: 2000mm !important; box-shadow: none; }
+  .poster { position: relative; transform: none !important; }
+  .canvas { display: none; }
+  .snapshot { display: block; }
+  .scan, .pillShine { display: none; }
+  .poster [data-anim] { opacity: 1 !important; transform: none !important; }
+}
+
+.printMode { position: static; display: block; background: none; }
+.printMode .stage, .printMode .frame { display: block; overflow: visible; width: 800mm; height: 2000mm; box-shadow: none; }
+.printMode .poster { position: relative; }
