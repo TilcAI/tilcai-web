@@ -17,10 +17,10 @@ archivo. Para añadir otro canal, verificar su URL y añadir su tarjeta a
 
 ## Presentación y acceso
 
-Columna centrada de hasta 520 px, fondo oscuro, acentos morados y cian y el isotipo oficial.
+Columna centrada de hasta 520 px sobre el fondo 3D y acabado Fluent glassmorphism del roller (`src/components/links/LinksBackdrop.tsx` con helpers compartidos en `src/components/roller/rollerTheme.ts`: degradado nocturno `#090618`, rejilla geométrica, cintas cromáticas, figuras 3D refractivas en los flancos y partículas vóxel en la base), conservando el isotipo oficial de TilcAI, las tipografías del sitio (`Plus Jakarta Sans` y `JetBrains Mono`) y tarjetas translúcidas de alto contraste.
 La tarjeta de la web es la acción destacada; los recursos de desarrollo aparecen en una fila
 de dos tarjetas. Incluye selector ES/EN, enlace para saltar al contenido, foco visible,
-etiquetas de navegación y respeto a `prefers-reduced-motion`. Las tarjetas y el selector
+etiquetas de navegación y respeto a `prefers-reduced-motion` (un solo cuadro estático sin animación). Las tarjetas y el selector
 tienen objetivos de al menos 44 px de altura. Los enlaces externos se abren en otra pestaña
 con `rel="noopener noreferrer"` y un aviso accesible. El correo usa `mailto:`.
 

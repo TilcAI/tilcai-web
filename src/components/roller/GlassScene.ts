@@ -1,6 +1,15 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import {
+  ROLLER_PALETTE as PALETTE,
+  ROLLER_PIXEL_COLORS,
+  createDustTexture,
+  createRollerGlass,
+  createRollerRng as rng,
+  drawRollerGlow,
+  drawRollerRibbons,
+} from "./rollerTheme";
 
 /**
  * The roller's WebGL layer: luminous chromatic bands and orbital geometry on a deep night canvas,
@@ -8,15 +17,6 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
  * so all typography stays crisp and unobstructed in the foreground DOM layer.
  */
 export const POSTER_MM = { w: 1000, h: 2000 } as const;
-
-const PALETTE = {
-  night: "#090618",
-  violet: "#7546FF",
-  lilac: "#C779FF",
-  cyan: "#55E5DE",
-  white: "#F3EFF9",
-  electric: "#3D5AFE",
-};
 
 const MM_PER_UNIT = 100;
 const FOV = 30;
@@ -41,18 +41,6 @@ const smooth = (a: number, b: number, x: number) => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);
 };
-
-/** Deterministic pseudo-random numbers: the print is identical on every export. */
-function rng(seed: number) {
-  let s = seed >>> 0;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 export class GlassScene {
   readonly renderer: THREE.WebGLRenderer;
@@ -148,15 +136,7 @@ export class GlassScene {
     g.fillStyle = base;
     g.fillRect(0, 0, w, h);
 
-    const glow = (x: number, y: number, r: number, color: string, alpha: number) => {
-      const grad = g.createRadialGradient(x, y, 0, x, y, r);
-      const c = new THREE.Color(color);
-      const rgb = `${Math.round(c.r * 255)},${Math.round(c.g * 255)},${Math.round(c.b * 255)}`;
-      grad.addColorStop(0, `rgba(${rgb},${alpha})`);
-      grad.addColorStop(1, `rgba(${rgb},0)`);
-      g.fillStyle = grad;
-      g.fillRect(0, 0, w, h);
-    };
+    const glow = (x: number, y: number, r: number, color: string, alpha: number) => drawRollerGlow(g, w, h, x, y, r, color, alpha);
 
     // Soft framing behind the upper headline, bright pools in Band A, mascot showcase, and lower ribbon.
     glow(840, 410, 360, PALETTE.violet, 0.25);
@@ -174,31 +154,8 @@ export class GlassScene {
 
     // Crisp luminous ribbons & concentric signal arcs in Band A and Band B so the transparent
     // 3D glass figures visibly bend, magnify, and chromatically disperse sharp graphic lines!
-    const drawRibbonBand = (cy: number, tilt: number) => {
-      g.save();
-      g.translate(w / 2, cy);
-      g.rotate(tilt);
-      const stripes: Array<[number, number, string, number]> = [
-        [-42, 14, PALETTE.cyan, 0.65],
-        [-16, 20, PALETTE.white, 0.35],
-        [14, 18, PALETTE.lilac, 0.65],
-        [42, 10, PALETTE.violet, 0.7],
-      ];
-      for (const [oy, thickness, col, alpha] of stripes) {
-        const grad = g.createLinearGradient(-580, 0, 580, 0);
-        const c = new THREE.Color(col);
-        const rgb = `${Math.round(c.r * 255)},${Math.round(c.g * 255)},${Math.round(c.b * 255)}`;
-        grad.addColorStop(0, `rgba(${rgb},0)`);
-        grad.addColorStop(0.2, `rgba(${rgb},${alpha})`);
-        grad.addColorStop(0.8, `rgba(${rgb},${alpha})`);
-        grad.addColorStop(1, `rgba(${rgb},0)`);
-        g.fillStyle = grad;
-        g.fillRect(-580, oy - thickness / 2, 1160, thickness);
-      }
-      g.restore();
-    };
-    drawRibbonBand(816, -0.14);
-    drawRibbonBand(1762, 0.05);
+    drawRollerRibbons(g, w / 2, 816, 1160, -0.14);
+    drawRollerRibbons(g, w / 2, 1762, 1160, 0.05);
 
     // Subtle geometric grid & orbital rings framing the mascots and Band B.
     g.strokeStyle = "rgba(243,239,249,0.05)";
@@ -239,25 +196,7 @@ export class GlassScene {
   // ── Glass (placed strictly in inter-component transition zones) ────────────────────────
 
   private glass(overrides: Partial<THREE.MeshPhysicalMaterialParameters> = {}) {
-    return new THREE.MeshPhysicalMaterial({
-      color: "#ffffff",
-      metalness: 0,
-      roughness: 0.03,
-      transmission: 1,
-      thickness: 1.4,
-      ior: 1.52,
-      dispersion: 9,
-      iridescence: 0.9,
-      iridescenceIOR: 1.35,
-      iridescenceThicknessRange: [120, 720],
-      clearcoat: 1,
-      clearcoatRoughness: 0.04,
-      specularIntensity: 1,
-      envMapIntensity: 1.45,
-      attenuationColor: new THREE.Color("#D9CCFF"),
-      attenuationDistance: 5,
-      ...overrides,
-    });
+    return createRollerGlass(overrides);
   }
 
   private addBody(geometry: THREE.BufferGeometry, material: THREE.Material, mmX: number, mmY: number, z: number, rot: [number, number, number], spin: [number, number, number], phase: number, scale = 1) {
@@ -292,7 +231,7 @@ export class GlassScene {
         if (rand() > p) continue;
         this.pixelData.push({ x, y, z: -0.6 + rand() * 0.5, s: 0.55 + rand() * 0.45, phase: rand() * Math.PI * 2 });
       }
-    const colors = [PALETTE.violet, PALETTE.electric, PALETTE.electric, PALETTE.lilac, PALETTE.cyan, "#2A1A86"];
+    const colors = ROLLER_PIXEL_COLORS;
     const material = new THREE.MeshStandardMaterial({ roughness: 0.35, metalness: 0.1, emissive: new THREE.Color("#1a0f52"), emissiveIntensity: 0.55 });
     this.pixels = new THREE.InstancedMesh(new RoundedBoxGeometry(0.15, 0.15, 0.15, 2, 0.025), material, this.pixelData.length);
     const color = new THREE.Color();
@@ -318,16 +257,7 @@ export class GlassScene {
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-    const sprite = document.createElement("canvas");
-    sprite.width = sprite.height = 64;
-    const sg = sprite.getContext("2d")!;
-    const grad = sg.createRadialGradient(32, 32, 0, 32, 32, 32);
-    grad.addColorStop(0, "rgba(255,255,255,1)");
-    grad.addColorStop(0.25, "rgba(255,255,255,0.55)");
-    grad.addColorStop(1, "rgba(255,255,255,0)");
-    sg.fillStyle = grad;
-    sg.fillRect(0, 0, 64, 64);
-    const map = new THREE.CanvasTexture(sprite);
+    const map = createDustTexture();
     this.dust = new THREE.Points(
       geometry,
       new THREE.PointsMaterial({ size: 0.06, map, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.7 }),

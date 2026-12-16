@@ -3563,3 +3563,37 @@ Cambié el formato del roller de **80 × 200 cm** (`800 × 2000 mm`) a **100 × 
 - **Documentación:** actualicé [roller-80x200.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/roller-80x200.md), [link-analytics.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/link-analytics.md), [README.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/README.md) y la descripción en [registry.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/lib/links/registry.ts) (conservando `source: "roller_80x200"` para no fragmentar el UTM existente). Sincronización con Notion pendiente por falta de MCP de Notion en la sesión.
 
 **Verificación (tras el último cambio):** `npx tsc --noEmit` sin errores; `test/roller.test.ts` y `test/links.test.ts` pasaron (`11/11`); inspección visual en Chrome de `/en/roller`, `/es/roller` (`?print=1`) y modo pantalla interactivo (`data-ready="1"`, `0` errores). Sin commit ni push.
+
+## 2026-12-16T23:15:49Z · JHAMILCALI · Antigravity (Gemini 4 Hydrogen)
+
+- **Sesión:** c07f8b4b-3ff4-4ecc-aa2e-9da21ca75a1f
+- **Rama:** feat/roller-mascots
+- **Repositorios:** tilcai-web
+
+### Prompt
+
+> ok mira agara lo que son los estlos del roller para colocarlo en lo que es http://localhost:3001/links esos estilos de fondo de lo que se tiene pero manteniendo lo que es la branding de lo que es tilcai y lo que es tipografias
+
+### Salida
+
+Adapté los estilos de fondo 3D y Fluent glassmorphism del roller a `/links` (`/es/links` y `/en/links`) manteniendo intactas la marca de TilcAI (isotipo, `TilcAI.`, tarjeta destacada morada, iconos y textos) y las tipografías del sitio (`Plus Jakarta Sans` y `JetBrains Mono`):
+
+- **Estilos compartidos del roller ([rollerTheme.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/components/roller/rollerTheme.ts), [GlassScene.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/components/roller/GlassScene.ts)):** extraje la paleta (`#090618`, `#7546FF`, `#C779FF`, `#55E5DE`, `#3D5AFE`), el material refractivo `MeshPhysicalMaterial`, el generador determinista, los brillos radiales, las cintas cromáticas y el sprite de partículas para reutilizarlos sin duplicar lógica.
+- **Fondo 3D adaptativo ([LinksBackdrop.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/components/links/LinksBackdrop.tsx), [page.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/[lang]/links/page.tsx)):** lienzo WebGL en `position: absolute; inset: 0` ajustado al tamaño completo de `.page` mediante `ResizeObserver` (cintas superior/inferior, órbitas punteadas, figuras de cristal 3D en los flancos en escritorio y en las esquinas en móvil, polvo luminoso y disolución vóxel en la base), con pausa automática en pestañas ocultas y cuadro estático bajo `prefers-reduced-motion`.
+- **Respaldo CSS y tarjetas glass ([links.module.css](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/[lang]/links/links.module.css), [links.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/links.md)):** fondo CSS de respaldo con degradado nocturno, rejilla de 80 px y cinta difuminada antes de hidratar WebGL; tarjetas, selector de idioma, avatar, insignia superior y cápsula `tilcai.com` con acabado acrylic glass (`backdrop-filter: blur(18px) saturate(1.35)` y bordes cian/lila) conservando tipografías y jerarquía. Sincronización con Notion pendiente por falta de MCP de Notion en esta sesión.
+
+**Verificación (tras la última edición):** inspección visual en Chrome de `/links` en escritorio (`1440×900`, `scrollW: 1425 / 1425`, `scrollH: 1204`, `0` errores) y `/en/links` en móvil (`390×844`, `scrollW: 390 / 390`, `scrollH: 1185`, `0` errores); `npx tsc --noEmit` sin errores y `test/links.test.ts` + `test/roller.test.ts` pasaron (`11/11`; previo a los últimos ajustes de `/links`, `screen-check` en `/en/roller` también dio `ready: "1"`, `0` errores tras extraer `rollerTheme.ts`). Sin commit ni push.
+
+## 2026-12-16T23:38:41Z · JHAMILCALI · Antigravity (Gemini 4 Hydrogen)
+
+- **Sesión:** c07f8b4b-3ff4-4ecc-aa2e-9da21ca75a1f
+- **Rama:** feat/roller-mascots
+- **Repositorios:** tilcai-web
+
+### Prompt
+
+> has commit de lo que hicimos
+
+### Salida
+
+Confirmé en la rama `feat/roller-mascots` todos los cambios del fondo 3D del roller y acabado glassmorphism aplicados a `/links` (`src/components/roller/rollerTheme.ts`, `src/components/roller/GlassScene.ts`, `src/components/links/LinksBackdrop.tsx`, `src/app/[lang]/links/page.tsx`, `src/app/[lang]/links/links.module.css`, `docs/links.md` y esta entrada en `AGENT_HISTORY.md`) mediante el commit `feat(links): apply 3D roller backdrop and glass styles to /links` (sin `git push`).

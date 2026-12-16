@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { LinksBackdrop } from "@/components/links/LinksBackdrop";
 import { isLocale } from "@/lib/i18n";
 import { localizedPageMetadata } from "@/lib/metadata";
 import { contact, paths } from "@/lib/site";
@@ -84,6 +85,7 @@ export default async function LinksPage({ params }: Props) {
 
   return (
     <div className={styles.page}>
+      <LinksBackdrop className={styles.backdrop} />
       <a className="skip" href="#main">{es ? "Ir a los enlaces" : "Skip to links"}</a>
       <div className={styles.shell}>
         <div className={styles.topbar}>
