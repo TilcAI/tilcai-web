@@ -13,10 +13,18 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    return [
-      { source: "/demo", destination: "/es/demo" },
-      { source: "/aliados", destination: "/es/aliados" },
-    ];
+    return {
+      // Tracked links (docs/link-analytics.md): lowercase URLs and legacy uppercase QR links
+      // both reach src/app/r/[code], since rewrite sources match case-insensitively.
+      beforeFiles: [{ source: "/r/:code", destination: "/r/:code" }],
+      afterFiles: [
+        { source: "/links", destination: "/es/links" },
+        { source: "/demo", destination: "/es/demo" },
+        { source: "/aliados", destination: "/es/aliados" },
+        { source: "/roller", destination: "/es/roller" },
+      ],
+      fallback: [],
+    };
   },
 };
 

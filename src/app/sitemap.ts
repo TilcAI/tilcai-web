@@ -23,8 +23,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     es: `${siteUrl}${paths.allies("es")}`,
     "x-default": `${siteUrl}${paths.allies("en")}`,
   };
+  const linkLanguages = {
+    en: `${siteUrl}${paths.links("en")}`,
+    es: `${siteUrl}${paths.links("es")}`,
+    "x-default": `${siteUrl}${paths.links("en")}`,
+  };
   return [...localizedRoutes, ...locales.map((locale) => ({
     url: allyLanguages[locale],
     alternates: { languages: allyLanguages },
+  })), ...locales.map((locale) => ({
+    url: linkLanguages[locale],
+    alternates: { languages: linkLanguages },
   }))];
 }
