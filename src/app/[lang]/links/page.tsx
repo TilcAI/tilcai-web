@@ -2,7 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LinksBackdrop } from "@/components/links/LinksBackdrop";
+import { LinksQrTrigger } from "@/components/links/LinksQrTrigger";
 import { isLocale } from "@/lib/i18n";
+import { qrPayload } from "@/lib/links/spec";
+import { ROLLER_HOST, ROLLER_LINK_CODE } from "@/lib/roller/copy";
 import { localizedPageMetadata } from "@/lib/metadata";
 import { contact, paths } from "@/lib/site";
 import styles from "./links.module.css";
@@ -46,8 +49,6 @@ export default async function LinksPage({ params }: Props) {
   if (!isLocale(lang)) notFound();
   const es = lang === "es";
   const copy = {
-    official: es ? "Enlaces oficiales" : "Official links",
-    tagline: es ? "Tu agente opera. Tú decides." : "Your agent transacts. You decide.",
     intro: es ? "Conoce el proyecto, únete a la comunidad y construye con nosotros." : "Explore the project, join the community and build with us.",
     links: es ? "Conecta con TilcAI" : "Connect with TilcAI",
     resources: es ? "Para construir" : "Start building",
@@ -89,7 +90,10 @@ export default async function LinksPage({ params }: Props) {
       <a className="skip" href="#main">{es ? "Ir a los enlaces" : "Skip to links"}</a>
       <div className={styles.shell}>
         <div className={styles.topbar}>
-          <span className={styles.official}><span />{copy.official}</span>
+          <LinksQrTrigger
+            lang={lang}
+            qrValue={qrPayload(ROLLER_HOST, ROLLER_LINK_CODE)}
+          />
           <nav className={styles.languages} aria-label={es ? "Idioma" : "Language"}>
             {(["es", "en"] as const).map((locale) => <Link key={locale} href={paths.links(locale)} hrefLang={locale} lang={locale} aria-label={locale === "es" ? "Español" : "English"} aria-current={locale === lang ? "page" : undefined}>{locale.toUpperCase()}</Link>)}
           </nav>
@@ -99,7 +103,6 @@ export default async function LinksPage({ params }: Props) {
           <header className={styles.profile}>
             <div className={styles.avatar}><Image src="/brand/tilcai-mark-white.png" width={68} height={68} alt="" priority /></div>
             <h1>TilcAI<span aria-hidden="true">.</span></h1>
-            <p className={styles.tagline}>{copy.tagline}</p>
             <p className={styles.intro}>{copy.intro}</p>
           </header>
 

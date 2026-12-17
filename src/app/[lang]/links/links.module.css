@@ -79,26 +79,80 @@
 }
 
 .official {
+  appearance: none;
+  cursor: pointer;
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
-  gap: 8px;
-  padding: 6px 13px;
+  gap: 10px;
+  padding: 6px 14px 6px 7px;
   border-radius: 999px;
-  border: 1px solid rgba(243, 239, 249, 0.22);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03) 60%), rgba(13, 10, 38, 0.68);
+  border: 1px solid rgba(85, 229, 222, 0.34);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03) 60%), rgba(13, 10, 38, 0.72);
   backdrop-filter: blur(14px) saturate(1.3);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
-  color: #e4dff4;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 24px -12px rgba(85, 229, 222, 0.28);
+  color: #f3eff9;
+  font: inherit;
   font-size: 12px;
+  font-weight: 600;
   line-height: 1.4;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
 }
 
-.official > span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #55e5de;
-  box-shadow: 0 0 12px rgba(85, 229, 222, 0.65);
+.official:hover {
+  transform: translateY(-1px);
+  border-color: rgba(85, 229, 222, 0.65);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(117, 70, 255, 0.18) 65%), rgba(18, 13, 52, 0.84);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 10px 28px -10px rgba(85, 229, 222, 0.36);
+}
+
+.officialQrIcon {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  place-items: center;
+  border-radius: 9px;
+  background: linear-gradient(155deg, #ffffff 0%, #eae1ff 100%);
+  box-shadow:
+    0 2px 8px rgba(4, 2, 14, 0.52),
+    0 0 0 1px rgba(85, 229, 222, 0.45);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.official:hover .officialQrIcon {
+  transform: scale(1.04);
+  box-shadow:
+    0 4px 12px rgba(85, 229, 222, 0.28),
+    0 0 0 1px rgba(85, 229, 222, 0.8);
+}
+
+.officialQrIcon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.officialIconOnly {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  gap: 0;
+  justify-content: center;
+  border-radius: 999px;
+}
+
+.officialIconOnly .officialQrIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+}
+
+.officialIconOnly .officialQrIcon svg {
+  width: 22px;
+  height: 22px;
 }
 
 .languages {
@@ -203,8 +257,10 @@
 }
 
 .card:focus-visible,
+.official:focus-visible,
 .languages a:focus-visible,
-.footer a:focus-visible { outline: 2px solid #55e5de; outline-offset: 5px; }
+.footer a:focus-visible,
+.qrClose:focus-visible { outline: 2px solid #55e5de; outline-offset: 4px; }
 
 .featured {
   min-height: 96px;
@@ -296,7 +352,237 @@
   .compact .cardCopy strong { font-size: 12px; }
 }
 
+/* ── Fullscreen QR modal (mobile + 16:9 widescreen) ──────────────────── */
+.qrModal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100dvh;
+  overflow: auto;
+  padding: clamp(14px, 2.8dvh, 28px) clamp(14px, 3.6vw, 36px);
+  background:
+    radial-gradient(760px 460px at 84% 16%, rgba(117, 70, 255, 0.34), transparent 62%),
+    radial-gradient(640px 440px at 14% 82%, rgba(85, 229, 222, 0.2), transparent 60%),
+    linear-gradient(180deg, rgba(7, 5, 26, 0.94) 0%, rgba(9, 6, 24, 0.96) 55%, rgba(15, 10, 58, 0.96) 100%);
+  backdrop-filter: blur(22px) saturate(1.35);
+  color: #f8f6ff;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+
+.qrModalBar {
+  flex: none;
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.qrBrandPill {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 239, 249, 0.22);
+  background: rgba(13, 10, 38, 0.72);
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.qrBrandTag {
+  padding-left: 10px;
+  border-left: 1px solid rgba(243, 239, 249, 0.22);
+  color: #55e5de;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.qrClose {
+  appearance: none;
+  cursor: pointer;
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 239, 249, 0.26);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8f6ff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.qrClose:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(85, 229, 222, 0.55);
+}
+
+.qrClose svg {
+  width: 18px;
+  height: 18px;
+}
+
+.qrStage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding-block: clamp(12px, 2.5dvh, 24px);
+}
+
+.qrModalCard {
+  width: min(92vw, 440px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 2.6dvh, 24px);
+  padding: clamp(18px, 3.2dvh, 30px);
+  border-radius: 28px;
+  border: 1px solid rgba(85, 229, 222, 0.42);
+  background:
+    radial-gradient(120% 130% at 95% 15%, rgba(199, 121, 255, 0.2), transparent 58%),
+    radial-gradient(100% 120% at 8% 85%, rgba(85, 229, 222, 0.15), transparent 55%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04) 50%, rgba(117, 70, 255, 0.18)),
+    rgba(13, 10, 38, 0.84);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 rgba(117, 70, 255, 0.26),
+    0 28px 70px -18px rgba(4, 2, 14, 0.9);
+  text-align: center;
+}
+
+.qrFrame {
+  flex: none;
+  width: min(72vw, 44dvh, 340px);
+  aspect-ratio: 1;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 18px 42px -12px rgba(9, 6, 24, 0.85);
+}
+
+.qrSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.qrInfo {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+
+.qrInfoBrand {
+  display: none;
+}
+
+.qrHeading {
+  margin: 0;
+  font-size: clamp(19px, 2.5vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  color: #ffffff;
+}
+
+.qrHint {
+  margin: 0;
+  max-width: 34ch;
+  font-size: clamp(13px, 1.5vw, 14px);
+  line-height: 1.55;
+  color: #cfc8e4;
+}
+
+/* 16:9 widescreen & desktop landscape layout: huge crisp QR + side info, zero scroll. */
+@media (min-width: 800px) and (min-aspect-ratio: 11 / 10) {
+  .qrModalCard {
+    width: min(90vw, 920px);
+    display: grid;
+    grid-template-columns: auto minmax(260px, 1fr);
+    align-items: center;
+    gap: clamp(28px, 4vw, 48px);
+    padding: clamp(26px, 4.4dvh, 42px);
+    text-align: left;
+  }
+
+  .qrFrame {
+    width: clamp(240px, min(56dvh, 40vw), 440px);
+    border-radius: 28px;
+  }
+
+  .qrInfo {
+    justify-items: start;
+    gap: 12px;
+  }
+
+  .qrInfoBrand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 4px;
+  }
+
+  .qrAvatar {
+    display: grid;
+    width: 58px;
+    height: 58px;
+    flex: none;
+    place-items: center;
+    border-radius: 18px;
+    border: 1px solid rgba(243, 239, 249, 0.32);
+    background: linear-gradient(145deg, rgba(117, 70, 255, 0.52), rgba(16, 11, 44, 0.88));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  }
+
+  .qrAvatar img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .qrBrandName {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    color: #ffffff;
+  }
+
+  .qrBrandName span {
+    color: #55e5de;
+  }
+
+  .qrTagline {
+    margin: 4px 0 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: #dcd4f2;
+  }
+
+  .qrHeading {
+    font-size: clamp(22px, 2.4vw, 28px);
+  }
+
+  .qrHint {
+    font-size: 15px;
+    max-width: 36ch;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .backdrop, .card, .languages a { transition: none; }
-  .card:hover { transform: none; }
+  .backdrop, .card, .languages a, .official, .officialQrIcon, .qrClose { transition: none; }
+  .card:hover, .official:hover, .official:hover .officialQrIcon { transform: none; }
 }
