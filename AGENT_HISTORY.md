@@ -3708,3 +3708,24 @@ Se confirmaron en la rama `feat/roller-mascots` los cambios pendientes de `/link
 2. `feat(links): add Instagram channel and reorder social links` — alta de `instagramUrl` (`https://www.instagram.com/tilcai`) e `instagramHandle` (`@tilcai`) en [site.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/lib/site.ts), nuevo orden `Conoce TilcAI`, `Instagram`, `X / Twitter`, `Telegram` y resto de enlaces en [page.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/%5Blang%5D/links/page.tsx), estilo `.cardIcon[data-icon="instagram"]` en [links.module.css](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/%5Blang%5D/links/links.module.css), actualización de [links.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/links.md) y registro en [AGENT_HISTORY.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/AGENT_HISTORY.md).
 
 Tras confirmar ambos commits, el árbol de trabajo quedó limpio, `npx tsc --noEmit` finalizó con código `0` y `node --experimental-strip-types --test test/roller.test.ts test/links.test.ts test/demo-strategy.test.ts` pasó `17/17` pruebas (`0` fallos, `0` omitidas; solo se ejecutaron esas tres suites). La sincronización con Notion quedó pendiente porque no hay servidores MCP de Notion disponibles en esta sesión.
+
+## 2026-12-17T13:32:08Z · JHAMILCALI · Antigravity (Gemini 4 Hydrogen)
+
+- **Sesión:** `c07f8b4b-3ff4-4ecc-aa2e-9da21ca75a1f`
+- **Rama:** `feat/roller-mascots`
+- **Repositorios:** `tilcai-web`
+
+### Prompt
+
+> resuleve los conflictos de la mejor manera
+
+### Salida
+
+Se resolvieron todos los conflictos de `git pull origin main` sobre `feat/roller-mascots` y se completó el commit de merge (sin `git push`):
+
+- **Diagnóstico (`HEAD` vs `origin/main`):** Al comparar `cf32c09` (ancestro directo de `HEAD` antes de los cambios de 100×200 cm y `/links`) contra `8d5d561` (`MERGE_HEAD`, `Feat/roller mascots (#32)`), la diferencia entre ambos árboles fue nula (`git diff --stat cf32c09 8d5d561` vacío): `origin/main` contenía el *squash* de la primera parte de la rama, por lo que los conflictos `AA`/`UU` provenían únicamente de esa fusión previa.
+- **Resolución aplicada:**
+  - Se conservó nuestra versión (`--ours`) en los 13 archivos con conflicto ([README.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/README.md), [link-analytics.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/link-analytics.md), [links.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/links.md), [roller-80x200.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/roller-80x200.md), [export-roller-pdf.mjs](file:///C:/proyectos%202026/tilcAI/tilcai-web/scripts/export-roller-pdf.mjs), [links.module.css](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/%5Blang%5D/links/links.module.css), [page.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/%5Blang%5D/links/page.tsx), [roller/page.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/%5Blang%5D/roller/page.tsx), [GlassScene.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/components/roller/GlassScene.ts), [Roller.module.css](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/components/roller/Roller.module.css), [RollerPoster.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/components/roller/RollerPoster.tsx), [registry.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/lib/links/registry.ts) y [copy.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/lib/roller/copy.ts)) para mantener íntegros el roller de 100×200 cm, el fondo 3D de `/links`, el modal QR con botón compacto centrado y la tarjeta de Instagram con el nuevo orden.
+  - Se retiró del área de preparación `roller/tilcai-roller-80x200cm.pdf` (`git rm -f`), reemplazado en `bf19575` por `roller/tilcai-roller-100x200cm.pdf`, evitando duplicar el PDF antiguo.
+  - Se verificó `AGENT_HISTORY.md` (auto-fusionado por `merge=union` con resultado idéntico al historial de la rama, sin duplicar entradas nuevas) y se registró esta entrada antes de confirmar el merge.
+- **Verificación tras el merge:** Sin marcadores de conflicto en el código ni en documentación, `git status --short` limpio, `npx tsc --noEmit` finalizó con código `0` y `node --experimental-strip-types --test test/roller.test.ts test/links.test.ts test/demo-strategy.test.ts` pasó `17/17` pruebas (`0` fallos, `0` omitidas; solo se ejecutaron esas tres suites). La sincronización con Notion quedó pendiente porque no hay servidores MCP de Notion disponibles en esta sesión.
