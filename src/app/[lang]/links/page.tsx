@@ -11,12 +11,13 @@ import { contact, paths } from "@/lib/site";
 import styles from "./links.module.css";
 
 type Props = { params: Promise<{ lang: string }> };
-type IconName = "web" | "demo" | "telegram" | "x" | "mail" | "docs" | "github";
+type IconName = "web" | "instagram" | "x" | "telegram" | "demo" | "mail" | "docs" | "github";
 type HubLink = { title: string; description: string; href: string; icon: IconName; external?: boolean; featured?: boolean };
 
 function HubIcon({ name }: { name: IconName }) {
   const shapes = {
     web: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18" /></>,
+    instagram: <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" /></>,
     demo: <><rect x="3" y="4" width="18" height="16" rx="4" /><path d="m10 9 5 3-5 3z" /></>,
     telegram: <><path d="m21 4-4 16-6-5-4 3 1-6-5-2L21 4Z" /><path d="m8 12 9-5-6 8" /></>,
     x: <><path d="m4 3 12 18h4L8 3H4Z" /><path d="M20 3 4 21" /></>,
@@ -57,8 +58,9 @@ export default async function LinksPage({ params }: Props) {
   };
   const links: HubLink[] = [
     { title: es ? "Conoce TilcAI" : "Discover TilcAI", description: es ? "Comercio con control humano." : "Human-controlled agent commerce.", href: paths.home(lang), icon: "web", featured: true },
-    { title: "Telegram", description: es ? "Únete a nuestra comunidad" : "Join our community", href: contact.telegramUrl, icon: "telegram", external: true },
+    { title: "Instagram", description: contact.instagramHandle, href: contact.instagramUrl, icon: "instagram", external: true },
     { title: "X / Twitter", description: contact.xHandle, href: contact.xUrl, icon: "x", external: true },
+    { title: "Telegram", description: es ? "Únete a nuestra comunidad" : "Join our community", href: contact.telegramUrl, icon: "telegram", external: true },
     { title: es ? "Explora la demo" : "Explore the demo", description: es ? "Descubre cómo funciona TilcAI" : "See how TilcAI works", href: paths.demo(lang), icon: "demo" },
     { title: es ? "Hablemos" : "Let's talk", description: es ? "Ideas, proyectos y colaboraciones" : "Ideas, projects and collaborations", href: `mailto:${contact.email}`, icon: "mail" },
   ];

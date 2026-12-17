@@ -296,6 +296,10 @@
 }
 
 .cardIcon svg { width: 23px; height: 23px; }
+.cardIcon[data-icon="instagram"] {
+  color: #f4a5d8;
+  background: radial-gradient(circle at 30% 107%, rgba(254, 218, 117, 0.14), rgba(214, 41, 118, 0.12) 55%, rgba(150, 47, 191, 0.14));
+}
 .cardIcon[data-icon="telegram"] { color: #83d3ff; background: #83d3ff0a; }
 .cardIcon[data-icon="x"] { color: #f1edf9; }
 .cardIcon[data-icon="mail"] { color: #77ded5; background: #77ded50a; }

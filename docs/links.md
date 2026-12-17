@@ -7,8 +7,9 @@ Página tipo Linktree para quienes escanean el QR del roller o buscan los canale
 - `/links`: página en español, servida con HTTP 200 mediante un rewrite a `/es/links`.
 - `/es/links`: variante española con canonical público `/links`.
 - `/en/links`: versión en inglés.
-- Enlaces: web principal, comunidad en Telegram, X, demo, correo de contacto,
-  documentación, organización de GitHub y roadmap.
+- Enlaces: web principal, Instagram (`https://www.instagram.com/tilcai`), X,
+  comunidad en Telegram, demo, correo de contacto, documentación, organización de GitHub
+  y roadmap.
 
 Los destinos de contacto se leen de `contact` en [`src/lib/site.ts`](../src/lib/site.ts), que
 también alimenta el footer del sitio. Las rutas internas se obtienen de `paths` en ese mismo
