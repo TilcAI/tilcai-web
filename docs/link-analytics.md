@@ -130,7 +130,7 @@ dispositivo, SO, país y ciudad (`&raw=1` añade las visitas).
 | QR             | `https://tilcai.com/r/rl01-q` (QR versión 4, 33 × 33, corrección H, isotipo al centro) |
 | Texto impreso  | `tilcai.com/r/rl01`                                       |
 | Destino        | `https://www.tilcai.com/links?utm_source=roller_80x200&utm_medium=print&utm_campaign=roller_glass_2026&utm_content=rl01_qr&tl_visit=…` |
-| Diseño         | `/es/roller` · exportación PDF 80 × 200 cm (ver [`roller-80x200.md`](roller-80x200.md)) |
+| Diseño         | `/es/roller` · exportación PDF 100 × 200 cm (ver [`roller-80x200.md`](roller-80x200.md)) |
 
 Verificación del QR: `pnpm roller:pdf` y luego decodificar el PDF rasterizado con zxing
 (`python3 -c "import zxingcpp…"`) o escanear la pantalla con el móvil.
@@ -164,7 +164,7 @@ mayúsculas se aceptan por compatibilidad.
 
 Verificación: jsQR decodificó el PNG final y ZXing decodificó el QR rasterizado del PDF
 con las mascotas superpuestas, devolviendo exactamente `https://tilcai.com/r/rl01-q`.
-Se revisó visualmente el PDF de una página de 800 × 2000 mm; las 11 pruebas de enlaces y
+Se revisó visualmente el PDF de una página de 1000 × 2000 mm; las 11 pruebas de enlaces y
 roller y `tsc --noEmit` pasaron. Las rutas en minúsculas y mayúsculas completan el recorrido
 local a `/links` con las analíticas conservadas. La sincronización con Notion sigue
 pendiente por falta de conexión.

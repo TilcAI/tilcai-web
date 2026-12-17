@@ -1,22 +1,22 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import {
+  ROLLER_PALETTE as PALETTE,
+  ROLLER_PIXEL_COLORS,
+  createDustTexture,
+  createRollerGlass,
+  createRollerRng as rng,
+  drawRollerGlow,
+  drawRollerRibbons,
+} from "./rollerTheme";
 
 /**
  * The roller's WebGL layer: luminous chromatic bands and orbital geometry on a deep night canvas,
  * refracted through transparent 3D Fluent glass bodies placed in the spaces *between* UI sections
  * so all typography stays crisp and unobstructed in the foreground DOM layer.
  */
-export const POSTER_MM = { w: 800, h: 2000 } as const;
-
-const PALETTE = {
-  night: "#090618",
-  violet: "#7546FF",
-  lilac: "#C779FF",
-  cyan: "#55E5DE",
-  white: "#F3EFF9",
-  electric: "#3D5AFE",
-};
+export const POSTER_MM = { w: 1000, h: 2000 } as const;
 
 const MM_PER_UNIT = 100;
 const FOV = 30;
@@ -41,18 +41,6 @@ const smooth = (a: number, b: number, x: number) => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);
 };
-
-/** Deterministic pseudo-random numbers: the print is identical on every export. */
-function rng(seed: number) {
-  let s = seed >>> 0;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 export class GlassScene {
   readonly renderer: THREE.WebGLRenderer;
@@ -148,62 +136,31 @@ export class GlassScene {
     g.fillStyle = base;
     g.fillRect(0, 0, w, h);
 
-    const glow = (x: number, y: number, r: number, color: string, alpha: number) => {
-      const grad = g.createRadialGradient(x, y, 0, x, y, r);
-      const c = new THREE.Color(color);
-      const rgb = `${Math.round(c.r * 255)},${Math.round(c.g * 255)},${Math.round(c.b * 255)}`;
-      grad.addColorStop(0, `rgba(${rgb},${alpha})`);
-      grad.addColorStop(1, `rgba(${rgb},0)`);
-      g.fillStyle = grad;
-      g.fillRect(0, 0, w, h);
-    };
+    const glow = (x: number, y: number, r: number, color: string, alpha: number) => drawRollerGlow(g, w, h, x, y, r, color, alpha);
 
     // Soft framing behind the upper headline, bright pools in Band A, mascot showcase, and lower ribbon.
-    glow(670, 410, 310, PALETTE.violet, 0.25);
-    glow(130, 580, 240, PALETTE.cyan, 0.13);
+    glow(840, 410, 360, PALETTE.violet, 0.25);
+    glow(160, 580, 280, PALETTE.cyan, 0.13);
     // Band A (between headline and mascot showcase: y ≈ 745–860 mm)
-    glow(200, 814, 250, PALETTE.cyan, 0.42);
-    glow(610, 808, 280, PALETTE.violet, 0.5);
+    glow(240, 814, 300, PALETTE.cyan, 0.42);
+    glow(770, 808, 330, PALETTE.violet, 0.5);
     // Mascot + QR centerpiece aura (y ≈ 880–1490 mm)
-    glow(220, 1190, 320, PALETTE.violet, 0.42);
-    glow(590, 1140, 310, PALETTE.cyan, 0.28);
+    glow(280, 1190, 360, PALETTE.violet, 0.42);
+    glow(720, 1140, 340, PALETTE.cyan, 0.28);
     // Band B & bottom tilcai.com zone (y ≈ 1685–1840 mm)
-    glow(170, 1765, 290, PALETTE.violet, 0.46);
-    glow(630, 1765, 280, PALETTE.cyan, 0.34);
-    glow(400, 1980, 560, PALETTE.electric, 0.5);
+    glow(200, 1765, 320, PALETTE.violet, 0.46);
+    glow(800, 1765, 310, PALETTE.cyan, 0.34);
+    glow(500, 1980, 680, PALETTE.electric, 0.5);
 
     // Crisp luminous ribbons & concentric signal arcs in Band A and Band B so the transparent
     // 3D glass figures visibly bend, magnify, and chromatically disperse sharp graphic lines!
-    const drawRibbonBand = (cy: number, tilt: number) => {
-      g.save();
-      g.translate(w / 2, cy);
-      g.rotate(tilt);
-      const stripes: Array<[number, number, string, number]> = [
-        [-42, 14, PALETTE.cyan, 0.65],
-        [-16, 20, PALETTE.white, 0.35],
-        [14, 18, PALETTE.lilac, 0.65],
-        [42, 10, PALETTE.violet, 0.7],
-      ];
-      for (const [oy, thickness, col, alpha] of stripes) {
-        const grad = g.createLinearGradient(-460, 0, 460, 0);
-        const c = new THREE.Color(col);
-        const rgb = `${Math.round(c.r * 255)},${Math.round(c.g * 255)},${Math.round(c.b * 255)}`;
-        grad.addColorStop(0, `rgba(${rgb},0)`);
-        grad.addColorStop(0.22, `rgba(${rgb},${alpha})`);
-        grad.addColorStop(0.78, `rgba(${rgb},${alpha})`);
-        grad.addColorStop(1, `rgba(${rgb},0)`);
-        g.fillStyle = grad;
-        g.fillRect(-460, oy - thickness / 2, 920, thickness);
-      }
-      g.restore();
-    };
-    drawRibbonBand(816, -0.14);
-    drawRibbonBand(1762, 0.05);
+    drawRollerRibbons(g, w / 2, 816, 1160, -0.14);
+    drawRollerRibbons(g, w / 2, 1762, 1160, 0.05);
 
     // Subtle geometric grid & orbital rings framing the mascots and Band B.
     g.strokeStyle = "rgba(243,239,249,0.05)";
     g.lineWidth = 0.4;
-    for (let x = 80; x < w; x += 80) {
+    for (let x = 100; x < w; x += 100) {
       g.beginPath();
       g.moveTo(x, 260);
       g.lineTo(x, h);
@@ -220,11 +177,11 @@ export class GlassScene {
     g.lineWidth = 1.2;
     g.strokeStyle = "rgba(85,229,222,0.4)";
     g.beginPath();
-    g.ellipse(400, 1200, 388, 300, -0.05, 0, Math.PI * 2);
+    g.ellipse(500, 1200, 460, 305, -0.05, 0, Math.PI * 2);
     g.stroke();
     g.strokeStyle = "rgba(199,121,255,0.35)";
     g.beginPath();
-    g.ellipse(400, 1762, 340, 105, 0.04, 0, Math.PI * 2);
+    g.ellipse(500, 1762, 430, 110, 0.04, 0, Math.PI * 2);
     g.stroke();
     g.setLineDash([]);
 
@@ -239,25 +196,7 @@ export class GlassScene {
   // ── Glass (placed strictly in inter-component transition zones) ────────────────────────
 
   private glass(overrides: Partial<THREE.MeshPhysicalMaterialParameters> = {}) {
-    return new THREE.MeshPhysicalMaterial({
-      color: "#ffffff",
-      metalness: 0,
-      roughness: 0.03,
-      transmission: 1,
-      thickness: 1.4,
-      ior: 1.52,
-      dispersion: 9,
-      iridescence: 0.9,
-      iridescenceIOR: 1.35,
-      iridescenceThicknessRange: [120, 720],
-      clearcoat: 1,
-      clearcoatRoughness: 0.04,
-      specularIntensity: 1,
-      envMapIntensity: 1.45,
-      attenuationColor: new THREE.Color("#D9CCFF"),
-      attenuationDistance: 5,
-      ...overrides,
-    });
+    return createRollerGlass(overrides);
   }
 
   private addBody(geometry: THREE.BufferGeometry, material: THREE.Material, mmX: number, mmY: number, z: number, rot: [number, number, number], spin: [number, number, number], phase: number, scale = 1) {
@@ -271,13 +210,13 @@ export class GlassScene {
 
   private buildGlass() {
     // ── Transition Band A (y ≈ 760–855 mm): between the main headline and the mascots ──
-    this.addBody(new THREE.TorusGeometry(0.92, 0.24, 48, 140), this.glass({ thickness: 0.9 }), 156, 812, 1.0, [0.95, 0.32, 0.45], [0.04, 0.09, 0.05], 0.4, 0.84);
-    this.addBody(new RoundedBoxGeometry(1.55, 1.55, 1.55, 8, 0.24), this.glass(), 650, 810, 1.1, [0.55, 0.62, 0.18], [0.05, 0.08, 0.02], 1.2, 0.8);
-    this.addBody(new THREE.SphereGeometry(0.36, 64, 32), this.glass({ thickness: 0.9, attenuationColor: new THREE.Color("#C8F5F2") }), 408, 788, 1.6, [0, 0, 0], [0, 0.2, 0], 5.2, 0.92);
+    this.addBody(new THREE.TorusGeometry(0.92, 0.24, 48, 140), this.glass({ thickness: 0.9 }), 185, 812, 1.0, [0.95, 0.32, 0.45], [0.04, 0.09, 0.05], 0.4, 0.88);
+    this.addBody(new RoundedBoxGeometry(1.55, 1.55, 1.55, 8, 0.24), this.glass(), 815, 810, 1.1, [0.55, 0.62, 0.18], [0.05, 0.08, 0.02], 1.2, 0.84);
+    this.addBody(new THREE.SphereGeometry(0.36, 64, 32), this.glass({ thickness: 0.9, attenuationColor: new THREE.Color("#C8F5F2") }), 505, 788, 1.6, [0, 0, 0], [0, 0.2, 0], 5.2, 0.94);
 
     // ── Bottom Band B (y ≈ 1762 mm): flanking the tilcai.com pill below the CTA banner ──
-    this.addBody(new RoundedBoxGeometry(1.9, 1.9, 1.9, 8, 0.26), this.glass({ attenuationColor: new THREE.Color("#C8F5F2") }), 136, 1762, 1.0, [-0.58, 0.36, -0.32], [-0.04, 0.06, 0.03], 1.9, 0.62);
-    this.addBody(new RoundedBoxGeometry(1.42, 1.42, 1.42, 8, 0.22), this.glass({ dispersion: 11, thickness: 1.5, attenuationColor: new THREE.Color("#E5D4FF") }), 664, 1762, 1.2, [0.48, 0.72, -0.35], [0.03, 0.1, 0.02], 4.4, 0.86);
+    this.addBody(new RoundedBoxGeometry(1.9, 1.9, 1.9, 8, 0.26), this.glass({ attenuationColor: new THREE.Color("#C8F5F2") }), 165, 1762, 1.0, [-0.58, 0.36, -0.32], [-0.04, 0.06, 0.03], 1.9, 0.66);
+    this.addBody(new RoundedBoxGeometry(1.42, 1.42, 1.42, 8, 0.22), this.glass({ dispersion: 11, thickness: 1.5, attenuationColor: new THREE.Color("#E5D4FF") }), 835, 1762, 1.2, [0.48, 0.72, -0.35], [0.03, 0.1, 0.02], 4.4, 0.9);
   }
 
   // ── Particles ──────────────────────────────────────────────────────────────────────────
@@ -292,7 +231,7 @@ export class GlassScene {
         if (rand() > p) continue;
         this.pixelData.push({ x, y, z: -0.6 + rand() * 0.5, s: 0.55 + rand() * 0.45, phase: rand() * Math.PI * 2 });
       }
-    const colors = [PALETTE.violet, PALETTE.electric, PALETTE.electric, PALETTE.lilac, PALETTE.cyan, "#2A1A86"];
+    const colors = ROLLER_PIXEL_COLORS;
     const material = new THREE.MeshStandardMaterial({ roughness: 0.35, metalness: 0.1, emissive: new THREE.Color("#1a0f52"), emissiveIntensity: 0.55 });
     this.pixels = new THREE.InstancedMesh(new RoundedBoxGeometry(0.15, 0.15, 0.15, 2, 0.025), material, this.pixelData.length);
     const color = new THREE.Color();
@@ -309,7 +248,7 @@ export class GlassScene {
     const c = new THREE.Color();
     for (let i = 0; i < count; i++) {
       const z = -1.5 + rand() * 3.2;
-      const p = atDepth(30 + rand() * 740, 280 + rand() * 1640, z);
+      const p = atDepth(30 + rand() * 940, 280 + rand() * 1640, z);
       positions.set([p.x, p.y, p.z], i * 3);
       c.set(palette[i % palette.length]!);
       colors.set([c.r, c.g, c.b], i * 3);
@@ -318,16 +257,7 @@ export class GlassScene {
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-    const sprite = document.createElement("canvas");
-    sprite.width = sprite.height = 64;
-    const sg = sprite.getContext("2d")!;
-    const grad = sg.createRadialGradient(32, 32, 0, 32, 32, 32);
-    grad.addColorStop(0, "rgba(255,255,255,1)");
-    grad.addColorStop(0.25, "rgba(255,255,255,0.55)");
-    grad.addColorStop(1, "rgba(255,255,255,0)");
-    sg.fillStyle = grad;
-    sg.fillRect(0, 0, 64, 64);
-    const map = new THREE.CanvasTexture(sprite);
+    const map = createDustTexture();
     this.dust = new THREE.Points(
       geometry,
       new THREE.PointsMaterial({ size: 0.06, map, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.7 }),
@@ -338,8 +268,8 @@ export class GlassScene {
   /** Dashed orbits placed strictly in the two inter-component glass bands. */
   private buildOrbits() {
     const specs = [
-      { mmX: 400, mmY: 814, z: 0.3, rx: 3.1, ry: 0.85, tilt: [1.18, 0.12, -0.18] as const, color: PALETTE.cyan, dots: 3, speed: 1 },
-      { mmX: 400, mmY: 1762, z: 0.25, rx: 3.0, ry: 0.72, tilt: [1.12, -0.12, 0.16] as const, color: PALETTE.lilac, dots: 2, speed: -0.75 },
+      { mmX: 500, mmY: 814, z: 0.3, rx: 3.9, ry: 0.85, tilt: [1.18, 0.12, -0.18] as const, color: PALETTE.cyan, dots: 3, speed: 1 },
+      { mmX: 500, mmY: 1762, z: 0.25, rx: 3.8, ry: 0.72, tilt: [1.12, -0.12, 0.16] as const, color: PALETTE.lilac, dots: 2, speed: -0.75 },
     ];
     for (const spec of specs) {
       const group = new THREE.Group();

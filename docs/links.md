@@ -7,8 +7,9 @@ Página tipo Linktree para quienes escanean el QR del roller o buscan los canale
 - `/links`: página en español, servida con HTTP 200 mediante un rewrite a `/es/links`.
 - `/es/links`: variante española con canonical público `/links`.
 - `/en/links`: versión en inglés.
-- Enlaces: web principal, comunidad en Telegram, X, demo, correo de contacto,
-  documentación, organización de GitHub y roadmap.
+- Enlaces: web principal, Instagram (`https://www.instagram.com/tilcai`), X,
+  comunidad en Telegram, demo, correo de contacto, documentación, organización de GitHub
+  y roadmap.
 
 Los destinos de contacto se leen de `contact` en [`src/lib/site.ts`](../src/lib/site.ts), que
 también alimenta el footer del sitio. Las rutas internas se obtienen de `paths` en ese mismo
@@ -17,10 +18,11 @@ archivo. Para añadir otro canal, verificar su URL y añadir su tarjeta a
 
 ## Presentación y acceso
 
-Columna centrada de hasta 520 px, fondo oscuro, acentos morados y cian y el isotipo oficial.
+Columna centrada de hasta 520 px sobre el fondo 3D y acabado Fluent glassmorphism del roller (`src/components/links/LinksBackdrop.tsx` con helpers compartidos en `src/components/roller/rollerTheme.ts`: degradado nocturno `#090618`, rejilla geométrica, cintas cromáticas, figuras 3D refractivas en los flancos y partículas vóxel en la base), conservando el isotipo oficial de TilcAI, las tipografías del sitio (`Plus Jakarta Sans` y `JetBrains Mono`) y tarjetas translúcidas de alto contraste.
+En la barra superior izquierda, el botón interactivo circular de solo icono QR (`44×44` px en `src/components/links/LinksQrTrigger.tsx`, con `aria-label` accesible) muestra centrado un mini QR compacto de TilcAI (`QrIcon` de `22×22` px dentro de una placa de `28×28` px) y abre un visor modal a pantalla completa (`role="dialog"`, `aria-modal="true"`) con «Enlaces oficiales» / «Official links» en la barra del modal y el código QR (`StyledQr` para `https://tilcai.com/r/rl01-q`). Su disposición en `src/app/[lang]/links/links.module.css` se adapta en columna vertical para móvil y en diseño de dos columnas optimizado para pantallas 16:9 (`@media (min-width: 800px) and (min-aspect-ratio: 11 / 10)`), cerrándose con `Escape`, el botón de cierre o el fondo, y devolviendo el foco al disparador.
 La tarjeta de la web es la acción destacada; los recursos de desarrollo aparecen en una fila
 de dos tarjetas. Incluye selector ES/EN, enlace para saltar al contenido, foco visible,
-etiquetas de navegación y respeto a `prefers-reduced-motion`. Las tarjetas y el selector
+etiquetas de navegación y respeto a `prefers-reduced-motion` (un solo cuadro estático sin animación). Las tarjetas y el selector
 tienen objetivos de al menos 44 px de altura. Los enlaces externos se abren en otra pestaña
 con `rel="noopener noreferrer"` y un aviso accesible. El correo usa `mailto:`.
 

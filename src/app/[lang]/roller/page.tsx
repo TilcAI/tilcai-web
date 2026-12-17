@@ -11,10 +11,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   const es = lang === "es";
   return {
-    title: "Roller 80 × 200 cm · TilcAI",
+    title: "Roller 100 × 200 cm · TilcAI",
     description: es
-      ? "Diseño interactivo 3D y exportable a PDF (80 × 200 cm) del roller de TilcAI."
-      : "Interactive 3D and PDF-exportable (80 × 200 cm) roller banner for TilcAI.",
+      ? "Diseño interactivo 3D y exportable a PDF (100 × 200 cm) del roller de TilcAI."
+      : "Interactive 3D and PDF-exportable (100 × 200 cm) roller banner for TilcAI.",
     robots: { index: false, follow: false },
   };
 }

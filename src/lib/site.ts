@@ -18,6 +18,8 @@ export const paths = {
 export const contact = {
   xUrl: "https://x.com/tilcai_ai",
   xHandle: "@tilcai_ai",
+  instagramUrl: "https://www.instagram.com/tilcai",
+  instagramHandle: "@tilcai",
   email: "contacto@tilcai.com",
   telegramUrl: "https://t.me/+CfbYnvPNXTo2OGMx",
   telegramName: "Telegram",

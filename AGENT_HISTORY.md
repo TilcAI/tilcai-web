@@ -3542,3 +3542,190 @@ Reemplacé la escena compuesta del QR por la imagen suministrada (que ya integra
 - **PDF, pruebas y documentación:** regeneré [tilcai-roller-80x200cm.pdf](file:///C:/proyectos%202026/tilcAI/tilcai-web/roller/tilcai-roller-80x200cm.pdf) (`10.26 MB`, `800 × 2000 mm`) y actualicé [roller.test.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/test/roller.test.ts) y [roller-80x200.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/roller-80x200.md). La sincronización con Notion sigue pendiente porque no hay MCP de Notion disponible en esta sesión.
 
 **Verificación (tras la última edición):** `ZXing` decodificó el recorte del render final como `https://tilcai.com/r/rl01-q` (`jsQR` devolvió `null` sobre la imagen suministrada/render por las esquinas cubiertas por la mascota naranja); inspección visual en Chrome de `/en/roller`, `/es/roller` (`?print=1`) y modo pantalla interactivo (`data-ready="1"`, `0` errores); `npx tsc --noEmit` sin errores y `test/links.test.ts` + `test/roller.test.ts` pasaron (`11/11`). Sin commit ni push.
+
+## 2026-12-16T19:11:21Z · JHAMILCALI · Antigravity (Gemini 4 Hydrogen)
+
+- **Sesión:** c07f8b4b-3ff4-4ecc-aa2e-9da21ca75a1f
+- **Rama:** feat/roller-mascots
+- **Repositorios:** tilcai-web
+
+### Prompt
+
+> ok esta bien todo pero ahora quiero que me generes que el roller ya no sea 80*200 si no que sa ahora 100*200 solo ese cambio
+
+### Salida
+
+Cambié el formato del roller de **80 × 200 cm** (`800 × 2000 mm`) a **100 × 200 cm** (`1000 × 2000 mm`) manteniendo la misma composición visual y centrando los bloques en el nuevo ancho:
+
+- **Escena 3D ([GlassScene.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/components/roller/GlassScene.ts)):** actualicé `POSTER_MM` a `{ w: 1000, h: 2000 }`, amplié las cintas luminosas a `1160 mm`, recentré el fondo, las órbitas (`x = 500`) y las partículas en `30..970 mm`, y reajusté las posiciones horizontales de las figuras 3D superior (`185 / 505 / 815 mm`) e inferior (`165 / 835 mm`).
+- **Maquetación e impresión ([Roller.module.css](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/components/roller/Roller.module.css)):** amplié `.poster` y las reglas `@page` / `@media print` / `.printMode` a `1000mm × 2000mm`, y adapté márgenes (`85 mm`), logo (`320 mm`), titular (`146 mm`), escena de mascotas (`720 × 899.7 mm` en `left: 140 mm, top: 770 mm`) y barra CTA (`800 mm` en `left: 100 mm`).
+- **Textos, metadatos y script PDF ([copy.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/lib/roller/copy.ts), [RollerPoster.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/components/roller/RollerPoster.tsx), [page.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/[lang]/roller/page.tsx), [export-roller-pdf.mjs](file:///C:/proyectos%202026/tilcAI/tilcai-web/scripts/export-roller-pdf.mjs)):** actualicé etiquetas e indicaciones a `100 × 200 cm` / `1000 × 2000 mm`, cambié la salida del PDF a `roller/tilcai-roller-100x200cm.pdf` (`paperWidth: 1000 / 25.4`), regeneré [tilcai-roller-100x200cm.pdf](file:///C:/proyectos%202026/tilcAI/tilcai-web/roller/tilcai-roller-100x200cm.pdf) (`10.89 MB`, `/MediaBox [0 0 2835.1199 5669.04]`) y eliminé el antiguo `roller/tilcai-roller-80x200cm.pdf`.
+- **Documentación:** actualicé [roller-80x200.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/roller-80x200.md), [link-analytics.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/link-analytics.md), [README.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/README.md) y la descripción en [registry.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/lib/links/registry.ts) (conservando `source: "roller_80x200"` para no fragmentar el UTM existente). Sincronización con Notion pendiente por falta de MCP de Notion en la sesión.
+
+**Verificación (tras el último cambio):** `npx tsc --noEmit` sin errores; `test/roller.test.ts` y `test/links.test.ts` pasaron (`11/11`); inspección visual en Chrome de `/en/roller`, `/es/roller` (`?print=1`) y modo pantalla interactivo (`data-ready="1"`, `0` errores). Sin commit ni push.
+
+## 2026-12-16T23:15:49Z · JHAMILCALI · Antigravity (Gemini 4 Hydrogen)
+
+- **Sesión:** c07f8b4b-3ff4-4ecc-aa2e-9da21ca75a1f
+- **Rama:** feat/roller-mascots
+- **Repositorios:** tilcai-web
+
+### Prompt
+
+> ok mira agara lo que son los estlos del roller para colocarlo en lo que es http://localhost:3001/links esos estilos de fondo de lo que se tiene pero manteniendo lo que es la branding de lo que es tilcai y lo que es tipografias
+
+### Salida
+
+Adapté los estilos de fondo 3D y Fluent glassmorphism del roller a `/links` (`/es/links` y `/en/links`) manteniendo intactas la marca de TilcAI (isotipo, `TilcAI.`, tarjeta destacada morada, iconos y textos) y las tipografías del sitio (`Plus Jakarta Sans` y `JetBrains Mono`):
+
+- **Estilos compartidos del roller ([rollerTheme.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/components/roller/rollerTheme.ts), [GlassScene.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/components/roller/GlassScene.ts)):** extraje la paleta (`#090618`, `#7546FF`, `#C779FF`, `#55E5DE`, `#3D5AFE`), el material refractivo `MeshPhysicalMaterial`, el generador determinista, los brillos radiales, las cintas cromáticas y el sprite de partículas para reutilizarlos sin duplicar lógica.
+- **Fondo 3D adaptativo ([LinksBackdrop.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/components/links/LinksBackdrop.tsx), [page.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/[lang]/links/page.tsx)):** lienzo WebGL en `position: absolute; inset: 0` ajustado al tamaño completo de `.page` mediante `ResizeObserver` (cintas superior/inferior, órbitas punteadas, figuras de cristal 3D en los flancos en escritorio y en las esquinas en móvil, polvo luminoso y disolución vóxel en la base), con pausa automática en pestañas ocultas y cuadro estático bajo `prefers-reduced-motion`.
+- **Respaldo CSS y tarjetas glass ([links.module.css](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/[lang]/links/links.module.css), [links.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/links.md)):** fondo CSS de respaldo con degradado nocturno, rejilla de 80 px y cinta difuminada antes de hidratar WebGL; tarjetas, selector de idioma, avatar, insignia superior y cápsula `tilcai.com` con acabado acrylic glass (`backdrop-filter: blur(18px) saturate(1.35)` y bordes cian/lila) conservando tipografías y jerarquía. Sincronización con Notion pendiente por falta de MCP de Notion en esta sesión.
+
+**Verificación (tras la última edición):** inspección visual en Chrome de `/links` en escritorio (`1440×900`, `scrollW: 1425 / 1425`, `scrollH: 1204`, `0` errores) y `/en/links` en móvil (`390×844`, `scrollW: 390 / 390`, `scrollH: 1185`, `0` errores); `npx tsc --noEmit` sin errores y `test/links.test.ts` + `test/roller.test.ts` pasaron (`11/11`; previo a los últimos ajustes de `/links`, `screen-check` en `/en/roller` también dio `ready: "1"`, `0` errores tras extraer `rollerTheme.ts`). Sin commit ni push.
+
+## 2026-12-16T23:38:41Z · JHAMILCALI · Antigravity (Gemini 4 Hydrogen)
+
+- **Sesión:** c07f8b4b-3ff4-4ecc-aa2e-9da21ca75a1f
+- **Rama:** feat/roller-mascots
+- **Repositorios:** tilcai-web
+
+### Prompt
+
+> has commit de lo que hicimos
+
+### Salida
+
+Confirmé en la rama `feat/roller-mascots` todos los cambios del fondo 3D del roller y acabado glassmorphism aplicados a `/links` (`src/components/roller/rollerTheme.ts`, `src/components/roller/GlassScene.ts`, `src/components/links/LinksBackdrop.tsx`, `src/app/[lang]/links/page.tsx`, `src/app/[lang]/links/links.module.css`, `docs/links.md` y esta entrada en `AGENT_HISTORY.md`) mediante el commit `feat(links): apply 3D roller backdrop and glass styles to /links` (sin `git push`).
+
+## 2026-12-16T23:43:55Z · JHAMILCALI · Antigravity (Gemini 4 Hydrogen)
+
+- **Sesión:** `c07f8b4b-3ff4-4ecc-aa2e-9da21ca75a1f`
+- **Rama:** `feat/roller-mascots`
+- **Repositorios:** `tilcai-web`
+
+### Prompt
+
+> en lo que esta lo qu es "Enlaces oficiales" pon lo que es un icono con QR de tilcai y que se muestre en lo que es pantalla completa y que s vea bien el qr pensado para lo que es mobile y 16:9 que se vea bien el QR
+
+### Salida
+
+Se añadió el disparador QR de TilcAI en la pastilla «Enlaces oficiales» / «Official links» de `/links` junto con un visor QR a pantalla completa optimizado para móvil y pantallas 16:9:
+
+- **Disparador y modal QR ([LinksQrTrigger.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/components/links/LinksQrTrigger.tsx), [page.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/%5Blang%5D/links/page.tsx)):** Se reemplazó la insignia estática `.official` por el componente cliente `LinksQrTrigger`, que muestra `QrIcon` junto al texto y abre mediante `createPortal(..., document.body)` un diálogo a pantalla completa (`role="dialog"`, `aria-modal="true"`) con bloqueo de scroll del `body`, cierre con `Escape` / botón `Cerrar` (`Close`) / clic en el fondo y retorno del foco al disparador. En el modal se renderiza `StyledQr` con `qrPayload(ROLLER_HOST, ROLLER_LINK_CODE)` (`https://tilcai.com/r/rl01-q`), la URL corta `shortUrl(ROLLER_HOST, ROLLER_LINK_CODE)` (`tilcai.com/r/rl01`) y el botón «Copiar enlace» / «Copy link».
+- **Estilos móvil y 16:9 ([links.module.css](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/%5Blang%5D/links/links.module.css)):** En móvil el diálogo usa tarjeta vertical centrada (`width: min(72vw, 44dvh, 340px)` para `.qrFrame`), mientras que en `@media (min-width: 800px) and (min-aspect-ratio: 11 / 10)` pasa a una tarjeta horizontal de dos columnas con `.qrFrame` escalado mediante `width: clamp(240px, min(56dvh, 40vw), 440px)` y soporte para `prefers-reduced-motion`.
+- **Documentación y verificación ([links.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/links.md), [AGENT_HISTORY.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/AGENT_HISTORY.md)):**
+  - En Chrome headless contra `http://localhost:3001/links` y `http://localhost:3001/en/links` (`390×844` con QR `281×281`, `1280×720` con QR `403×403` y `1920×1080` con QR `440×440`), el disparador mantuvo `44` px de alto, el visor abrió sin desbordamientos ni errores de consola/página (`qrFitsViewport: true`), y `Escape` cerró restaurando el foco y el scroll del `body`.
+  - Las capturas completas del modal (`390×844`, `1280×720` y `1920×1080`) decodificaron `https://tilcai.com/r/rl01-q` tanto con `jsQR` como con `@zxing/library` (en la captura recortada al marco del QR, `@zxing/library` decodificó `https://tilcai.com/r/rl01-q` y `jsQR` devolvió `null` por el margen oscuro estrecho del recorte).
+  - `npx tsc --noEmit` finalizó con código `0` y `node --experimental-strip-types --test test/roller.test.ts test/links.test.ts` pasó `11/11` pruebas (`0` fallos, `0` omitidas; solo se ejecutaron esas dos suites).
+- **Pendiente / sin cambios de Git:** La sincronización con Notion quedó pendiente porque no hay servidores MCP de Notion disponibles en esta sesión. Todos los cambios permanecen sin commit ni push en la rama `feat/roller-mascots`.
+
+## 2026-12-17T12:45:52Z · JHAMILCALI · Antigravity (Gemini 4 Hydrogen)
+
+- **Sesión:** `c07f8b4b-3ff4-4ecc-aa2e-9da21ca75a1f`
+- **Rama:** `feat/roller-mascots`
+- **Repositorios:** `tilcai-web`
+
+### Prompt
+
+> https://www.instagram.com/tilcai pon esto igual que sea conoce Tilcai,instagram,x,telegram y lo demas eso nomas cambiale
+
+### Salida
+
+Se añadió Instagram (`https://www.instagram.com/tilcai`) en `/links` y se actualizó el orden manteniendo el resto sin cambios:
+
+- **Registro de canal Instagram ([site.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/lib/site.ts)):** Se añadieron `instagramUrl` (`https://www.instagram.com/tilcai`) e `instagramHandle` (`@tilcai`) en `contact` sin modificar el footer del sitio.
+- **Orden e icono en `/links` ([page.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/%5Blang%5D/links/page.tsx), [links.module.css](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/%5Blang%5D/links/links.module.css)):** Se agregó `"instagram"` en `IconName` y `HubIcon` junto con `.cardIcon[data-icon="instagram"]`, dejando `links` en este orden exacto:
+  1. `Conoce TilcAI` / `Discover TilcAI`
+  2. `Instagram` (`@tilcai`, `https://www.instagram.com/tilcai`, con `target="_blank"`)
+  3. `X / Twitter` (`@tilcai_ai`, `https://x.com/tilcai_ai`)
+  4. `Telegram` (`https://t.me/+CfbYnvPNXTo2OGMx`)
+  5. El resto sin cambios: `Explora la demo` (`Explore the demo`), `Hablemos` (`Let's talk`), y en `Para construir` (`Start building`) siguen `Documentación` (`Documentation`) y `GitHub`.
+- **Documentación y verificación ([links.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/links.md), [AGENT_HISTORY.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/AGENT_HISTORY.md)):**
+  - En Chrome headless sobre `http://localhost:3001/links` (`1280×1120`) y `http://localhost:3001/en/links` (`390×1050`), se comprobó el orden de las 6 tarjetas principales y 2 de recursos con `overflowX: false` y alturas de `96` px (destacada) y `82` px (demás tarjetas).
+  - `npx tsc --noEmit` finalizó con código `0` y `node --experimental-strip-types --test test/roller.test.ts test/links.test.ts test/demo-strategy.test.ts` pasó `17/17` pruebas (`0` fallos, `0` omitidas; solo se ejecutaron esas tres suites).
+- **Pendiente / sin cambios de Git:** La sincronización con Notion quedó pendiente porque no hay servidores MCP de Notion disponibles en esta sesión. No se realizó `git commit` ni `git push`.
+
+## 2026-12-17T12:53:26Z · JHAMILCALI · Antigravity (Gemini 4 Hydrogen)
+
+- **Sesión:** `c07f8b4b-3ff4-4ecc-aa2e-9da21ca75a1f`
+- **Rama:** `feat/roller-mascots`
+- **Repositorios:** `tilcai-web`
+
+### Prompt
+
+> como ves el QR de ariba a la izquierda mejoralo solo el icono que quede bien
+
+### Salida
+
+Se rediseñó el icono QR superior izquierdo para que quede simétrico, nítido y reconocible como QR de TilcAI sin espacio sobrante de píldora vacía:
+
+- **Nuevo `QrIcon` y props opcionales ([LinksQrTrigger.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/components/links/LinksQrTrigger.tsx)):** Se reemplazaron los trazos finos anteriores por un SVG relleno sobre `viewBox="0 0 22 22"` con tres esquinas redondeadas de buscador violeta (`#5D35E8`), módulos oscuros (`#191046`) bien separados y el mini isotipo de TilcAI en el centro con acento cian (`#55E5DE`). Además, `label` y `tagline` quedaron opcionales con respaldo dentro del modal («Enlaces oficiales» / «Official links» y «Tu agente opera. Tú decides.» / «Your agent transacts. You decide.»).
+- **Botón cuadrado simétrico y limpieza en [page.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/%5Blang%5D/links/page.tsx) y [links.module.css](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/%5Blang%5D/links/links.module.css):** Se agregó `.officialIconOnly` (`52×52` px, `border-radius: 12px`) emparejado con la altura del selector de idioma, con la placa clara `.officialQrIcon` de `36×36` px centrada, SVG de `28×28` px y soporte de `prefers-reduced-motion`. En [page.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/%5Blang%5D/links/page.tsx) se quitaron las referencias rotas a `copy.tagline` que habían quedado al editarse ese archivo manualmente (avísame si deseas restaurar «Tu agente opera. Tú decides.» debajo de `TilcAI.`).
+- **Documentación y verificación ([links.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/links.md), [AGENT_HISTORY.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/AGENT_HISTORY.md)):**
+  - En Chrome headless se inspeccionó el icono en escritorio `1x` (`1280×800`), recorte ampliado `4x` y móvil `2x` (`390×844`) confirmando `52×52` px en el botón, `36×36` px en la placa y `28×28` px en el SVG sin pixelado ni márgenes desbalanceados; tras editar `docs/links.md`, la verificación completa en `390×844`, `1280×720` y `1920×1080` confirmó la apertura del modal a pantalla completa y el cierre con `Escape` sin errores.
+  - `npx tsc --noEmit` finalizó con código `0` y `node --experimental-strip-types --test test/roller.test.ts test/links.test.ts test/demo-strategy.test.ts` pasó `17/17` pruebas (`0` fallos, `0` omitidas; solo se ejecutaron esas tres suites).
+- **Pendiente / sin cambios de Git:** La sincronización con Notion quedó pendiente porque no hay servidores MCP de Notion disponibles en esta sesión. No se realizó `git commit` ni `git push`.
+
+## 2026-12-17T13:08:23Z · JHAMILCALI · Antigravity (Gemini 4 Hydrogen)
+
+- **Sesión:** `c07f8b4b-3ff4-4ecc-aa2e-9da21ca75a1f`
+- **Rama:** `feat/roller-mascots`
+- **Repositorios:** `tilcai-web`
+
+### Prompt
+
+> pero como estaba antes esta bien chiquito pero que aparesca solo que no estaba centrado y quitale tilcai.com/r/rl01
+>
+> Copiar enlace cuando entras al QR
+
+### Salida
+
+Se restauró el tamaño compacto anterior del icono QR superior izquierdo ya centrado y se eliminaron `tilcai.com/r/rl01` y «Copiar enlace» dentro del visor QR:
+
+- **Icono QR compacto y centrado ([links.module.css](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/%5Blang%5D/links/links.module.css)):** `.officialIconOnly` volvió a un botón circular compacto de `44×44` px (`padding: 0`, `gap: 0`, `border-radius: 999px`) con `.officialQrIcon` de `28×28` px y el SVG `QrIcon` de `22×22` px exactamente centrado en su interior.
+- **Limpieza dentro del modal QR ([LinksQrTrigger.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/components/links/LinksQrTrigger.tsx), [page.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/%5Blang%5D/links/page.tsx), [links.module.css](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/%5Blang%5D/links/links.module.css)):** Se quitaron el enlace corto `tilcai.com/r/rl01` y el botón «Copiar enlace» / «Copy link» del modal junto con el prop `shortLink`, la importación `shortUrl` en `page.tsx`, `CopyIcon`, `handleCopy`, el estado `copied` y las clases `.qrActions`, `.qrShortUrl` y `.qrCopyBtn`.
+- **Documentación y verificación ([links.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/links.md), [AGENT_HISTORY.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/AGENT_HISTORY.md)):**
+  - `npx tsc --noEmit` finalizó con código `0` y `node --experimental-strip-types --test test/roller.test.ts test/links.test.ts test/demo-strategy.test.ts` pasó `17/17` pruebas (`0` fallos, `0` omitidas; solo se ejecutaron esas tres suites).
+  - En Chrome headless se inspeccionaron las capturas de `/links` y `/en/links` (`44×44` px en el disparador con placa `28×28` px y SVG `22×22` px centrado en escritorio `1x`, zoom `4x` y móvil `2x`; modal a pantalla completa en `390×844` con QR `281×281`, `1280×720` con QR `403×403` y `1920×1080` con QR `440×440`), confirmando ausencia de `tilcai.com/r/rl01` y «Copiar enlace», cero desbordamientos, cero errores de consola/página y cierre correcto con `Escape`.
+- **Pendiente / sin cambios de Git:** La sincronización con Notion quedó pendiente porque no hay servidores MCP de Notion disponibles en esta sesión. No se realizó `git commit` ni `git push`.
+
+## 2026-12-17T13:24:32Z · JHAMILCALI · Antigravity (Gemini 4 Hydrogen)
+
+- **Sesión:** `c07f8b4b-3ff4-4ecc-aa2e-9da21ca75a1f`
+- **Rama:** `feat/roller-mascots`
+- **Repositorios:** `tilcai-web`
+
+### Prompt
+
+> has los commits respectivos
+
+### Salida
+
+Se confirmaron en la rama `feat/roller-mascots` los cambios pendientes de `/links` en dos commits separados (sin `git push`):
+
+1. `feat(links): add compact TilcAI QR icon trigger and fullscreen modal` — botón circular compacto (`44×44` px) con mini QR centrado de TilcAI ([LinksQrTrigger.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/components/links/LinksQrTrigger.tsx)), modal QR a pantalla completa para móvil y 16:9, estilos dedicados en [links.module.css](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/%5Blang%5D/links/links.module.css), integración en [page.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/%5Blang%5D/links/page.tsx) y documentación en [links.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/links.md).
+2. `feat(links): add Instagram channel and reorder social links` — alta de `instagramUrl` (`https://www.instagram.com/tilcai`) e `instagramHandle` (`@tilcai`) en [site.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/lib/site.ts), nuevo orden `Conoce TilcAI`, `Instagram`, `X / Twitter`, `Telegram` y resto de enlaces en [page.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/%5Blang%5D/links/page.tsx), estilo `.cardIcon[data-icon="instagram"]` en [links.module.css](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/%5Blang%5D/links/links.module.css), actualización de [links.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/links.md) y registro en [AGENT_HISTORY.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/AGENT_HISTORY.md).
+
+Tras confirmar ambos commits, el árbol de trabajo quedó limpio, `npx tsc --noEmit` finalizó con código `0` y `node --experimental-strip-types --test test/roller.test.ts test/links.test.ts test/demo-strategy.test.ts` pasó `17/17` pruebas (`0` fallos, `0` omitidas; solo se ejecutaron esas tres suites). La sincronización con Notion quedó pendiente porque no hay servidores MCP de Notion disponibles en esta sesión.
+
+## 2026-12-17T13:32:08Z · JHAMILCALI · Antigravity (Gemini 4 Hydrogen)
+
+- **Sesión:** `c07f8b4b-3ff4-4ecc-aa2e-9da21ca75a1f`
+- **Rama:** `feat/roller-mascots`
+- **Repositorios:** `tilcai-web`
+
+### Prompt
+
+> resuleve los conflictos de la mejor manera
+
+### Salida
+
+Se resolvieron todos los conflictos de `git pull origin main` sobre `feat/roller-mascots` y se completó el commit de merge (sin `git push`):
+
+- **Diagnóstico (`HEAD` vs `origin/main`):** Al comparar `cf32c09` (ancestro directo de `HEAD` antes de los cambios de 100×200 cm y `/links`) contra `8d5d561` (`MERGE_HEAD`, `Feat/roller mascots (#32)`), la diferencia entre ambos árboles fue nula (`git diff --stat cf32c09 8d5d561` vacío): `origin/main` contenía el *squash* de la primera parte de la rama, por lo que los conflictos `AA`/`UU` provenían únicamente de esa fusión previa.
+- **Resolución aplicada:**
+  - Se conservó nuestra versión (`--ours`) en los 13 archivos con conflicto ([README.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/README.md), [link-analytics.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/link-analytics.md), [links.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/links.md), [roller-80x200.md](file:///C:/proyectos%202026/tilcAI/tilcai-web/docs/roller-80x200.md), [export-roller-pdf.mjs](file:///C:/proyectos%202026/tilcAI/tilcai-web/scripts/export-roller-pdf.mjs), [links.module.css](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/%5Blang%5D/links/links.module.css), [page.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/%5Blang%5D/links/page.tsx), [roller/page.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/app/%5Blang%5D/roller/page.tsx), [GlassScene.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/components/roller/GlassScene.ts), [Roller.module.css](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/components/roller/Roller.module.css), [RollerPoster.tsx](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/components/roller/RollerPoster.tsx), [registry.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/lib/links/registry.ts) y [copy.ts](file:///C:/proyectos%202026/tilcAI/tilcai-web/src/lib/roller/copy.ts)) para mantener íntegros el roller de 100×200 cm, el fondo 3D de `/links`, el modal QR con botón compacto centrado y la tarjeta de Instagram con el nuevo orden.
+  - Se retiró del área de preparación `roller/tilcai-roller-80x200cm.pdf` (`git rm -f`), reemplazado en `bf19575` por `roller/tilcai-roller-100x200cm.pdf`, evitando duplicar el PDF antiguo.
+  - Se verificó `AGENT_HISTORY.md` (auto-fusionado por `merge=union` con resultado idéntico al historial de la rama, sin duplicar entradas nuevas) y se registró esta entrada antes de confirmar el merge.
+- **Verificación tras el merge:** Sin marcadores de conflicto en el código ni en documentación, `git status --short` limpio, `npx tsc --noEmit` finalizó con código `0` y `node --experimental-strip-types --test test/roller.test.ts test/links.test.ts test/demo-strategy.test.ts` pasó `17/17` pruebas (`0` fallos, `0` omitidas; solo se ejecutaron esas tres suites). La sincronización con Notion quedó pendiente porque no hay servidores MCP de Notion disponibles en esta sesión.

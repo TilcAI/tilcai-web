@@ -1,18 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { LinksBackdrop } from "@/components/links/LinksBackdrop";
+import { LinksQrTrigger } from "@/components/links/LinksQrTrigger";
 import { isLocale } from "@/lib/i18n";
+import { qrPayload } from "@/lib/links/spec";
+import { ROLLER_HOST, ROLLER_LINK_CODE } from "@/lib/roller/copy";
 import { localizedPageMetadata } from "@/lib/metadata";
 import { contact, paths } from "@/lib/site";
 import styles from "./links.module.css";
 
 type Props = { params: Promise<{ lang: string }> };
-type IconName = "web" | "demo" | "telegram" | "x" | "mail" | "docs" | "github";
+type IconName = "web" | "instagram" | "x" | "telegram" | "demo" | "mail" | "docs" | "github";
 type HubLink = { title: string; description: string; href: string; icon: IconName; external?: boolean; featured?: boolean };
 
 function HubIcon({ name }: { name: IconName }) {
   const shapes = {
     web: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18" /></>,
+    instagram: <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" /></>,
     demo: <><rect x="3" y="4" width="18" height="16" rx="4" /><path d="m10 9 5 3-5 3z" /></>,
     telegram: <><path d="m21 4-4 16-6-5-4 3 1-6-5-2L21 4Z" /><path d="m8 12 9-5-6 8" /></>,
     x: <><path d="m4 3 12 18h4L8 3H4Z" /><path d="M20 3 4 21" /></>,
@@ -45,8 +50,6 @@ export default async function LinksPage({ params }: Props) {
   if (!isLocale(lang)) notFound();
   const es = lang === "es";
   const copy = {
-    official: es ? "Enlaces oficiales" : "Official links",
-    tagline: es ? "Tu agente opera. Tú decides." : "Your agent transacts. You decide.",
     intro: es ? "Conoce el proyecto, únete a la comunidad y construye con nosotros." : "Explore the project, join the community and build with us.",
     links: es ? "Conecta con TilcAI" : "Connect with TilcAI",
     resources: es ? "Para construir" : "Start building",
@@ -55,8 +58,9 @@ export default async function LinksPage({ params }: Props) {
   };
   const links: HubLink[] = [
     { title: es ? "Conoce TilcAI" : "Discover TilcAI", description: es ? "Comercio con control humano." : "Human-controlled agent commerce.", href: paths.home(lang), icon: "web", featured: true },
-    { title: "Telegram", description: es ? "Únete a nuestra comunidad" : "Join our community", href: contact.telegramUrl, icon: "telegram", external: true },
+    { title: "Instagram", description: contact.instagramHandle, href: contact.instagramUrl, icon: "instagram", external: true },
     { title: "X / Twitter", description: contact.xHandle, href: contact.xUrl, icon: "x", external: true },
+    { title: "Telegram", description: es ? "Únete a nuestra comunidad" : "Join our community", href: contact.telegramUrl, icon: "telegram", external: true },
     { title: es ? "Explora la demo" : "Explore the demo", description: es ? "Descubre cómo funciona TilcAI" : "See how TilcAI works", href: paths.demo(lang), icon: "demo" },
     { title: es ? "Hablemos" : "Let's talk", description: es ? "Ideas, proyectos y colaboraciones" : "Ideas, projects and collaborations", href: `mailto:${contact.email}`, icon: "mail" },
   ];
@@ -84,10 +88,14 @@ export default async function LinksPage({ params }: Props) {
 
   return (
     <div className={styles.page}>
+      <LinksBackdrop className={styles.backdrop} />
       <a className="skip" href="#main">{es ? "Ir a los enlaces" : "Skip to links"}</a>
       <div className={styles.shell}>
         <div className={styles.topbar}>
-          <span className={styles.official}><span />{copy.official}</span>
+          <LinksQrTrigger
+            lang={lang}
+            qrValue={qrPayload(ROLLER_HOST, ROLLER_LINK_CODE)}
+          />
           <nav className={styles.languages} aria-label={es ? "Idioma" : "Language"}>
             {(["es", "en"] as const).map((locale) => <Link key={locale} href={paths.links(locale)} hrefLang={locale} lang={locale} aria-label={locale === "es" ? "Español" : "English"} aria-current={locale === lang ? "page" : undefined}>{locale.toUpperCase()}</Link>)}
           </nav>
@@ -97,7 +105,6 @@ export default async function LinksPage({ params }: Props) {
           <header className={styles.profile}>
             <div className={styles.avatar}><Image src="/brand/tilcai-mark-white.png" width={68} height={68} alt="" priority /></div>
             <h1>TilcAI<span aria-hidden="true">.</span></h1>
-            <p className={styles.tagline}>{copy.tagline}</p>
             <p className={styles.intro}>{copy.intro}</p>
           </header>
 
